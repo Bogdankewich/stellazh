@@ -167,6 +167,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .nb{width:auto;height:48px;padding:0 22px;border-radius:24px;background:var(--accent);border-color:var(--accent);color:var(--on);font-size:24px;font-weight:600;display:inline-flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:transform .15s,filter .15s}
   .nb:not(:disabled):hover{filter:brightness(1.1);transform:translateY(-1px)}
   .nt{display:inline;font-size:15px}.nk{display:inline}
+  #next{animation:nbPulse 1.8s ease-in-out infinite}
+  #next:hover{animation-play-state:paused}
+  @keyframes nbPulse{0%,100%{transform:translateX(0);box-shadow:0 2px 10px rgba(0,0,0,.12),0 0 0 0 rgba(138,108,67,.55)}50%{transform:translateX(5px);box-shadow:0 2px 10px rgba(0,0,0,.12),0 0 0 10px rgba(138,108,67,0)}}
+  @media (prefers-reduced-motion:reduce){#next{animation:none}}
   #view .list,#view .chips,#view .panel,#view .empty{max-width:760px;margin-left:auto;margin-right:auto}
 }
 .mood{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;background:var(--card);border-top:1px solid var(--line)}
