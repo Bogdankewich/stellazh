@@ -232,7 +232,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   if(!uid){uid="u"+Math.random().toString(36).slice(2,10);try{localStorage.setItem("gs.uid",uid)}catch(e){}}
   var db={
     doc:function(){return{
-      get:function(){return Promise.resolve({exists:false,data:function(){return{}}})},
+      get:function(){var ks=Object.keys((window.S&&S.store)||{});if(!ks.length)return Promise.resolve({exists:false,data:function(){return{}}});return call("mine",{keys:ks}).then(function(v){v=v||{};return{exists:Object.keys(v).length>0,data:function(){return{voters:v}}}})},
       set:function(d){var names={};(window.ALLITEMS||window.ITEMS||[]).forEach(function(p){names[p.id]=p.maker+" "+p.name});Object.keys(d.voters||{}).forEach(function(k){Object.keys((d.voters[k]||{}).v||{}).forEach(function(id){if(/^combo:/.test(id)&&window.comboName)names[id]=window.comboName(id)})});return call("save",{voters:d.voters||{},names:names})}
     }},
     collection:function(){return{get:function(){
@@ -476,7 +476,8 @@ function getVote(id){var m=me();return m&&m.v?m.v[id]||"":""}
 function persist(){lsSet("gs.store.v1",S.store);lsSet("gs.slug.v1",S.slug)}
 function setVote(id,val){
   var m=me();if(!m)return;
-  if(m.v[id]===val) delete m.v[id]; else m.v[id]=val;
+  m.x=m.x||{};
+  if(m.v[id]===val){delete m.v[id];m.x[id]=1} else {m.v[id]=val;delete m.x[id]}
   m.t=Date.now();persist();schedSync();
 }
 var syncTimer=null,syncBusy=false,dirty=false;
@@ -491,8 +492,10 @@ function pushSync(){
   if(syncBusy){schedSync();return}
   syncBusy=true;dirty=false;setSync("saving");
   var tries=0;
+  var sent={};Object.keys(S.store).forEach(function(k){sent[k]=Object.keys((S.store[k]||{}).x||{})});
   (function go(){
     S.db.doc("votes/"+S.uid).set({voters:S.store,updated:Date.now()}).then(function(){
+      Object.keys(sent).forEach(function(k){var m=S.store[k];if(m&&m.x)sent[k].forEach(function(id){if(!m.v[id])delete m.x[id]})});persist();
       syncBusy=false;setSync("ok");if(dirty)schedSync();
     },function(e){
       if(e&&e.code==="unavailable"&&tries++<1){setTimeout(go,900+Math.random()*600);return}
@@ -502,7 +505,7 @@ function pushSync(){
 }
 function mergeRemote(rem){
   var ch=false;
-  Object.keys(rem||{}).forEach(function(k){var r=rem[k],l=S.store[k];if(r&&r.v&&(!l||(r.t||0)>(l.t||0))){S.store[k]=r;ch=true}});
+  Object.keys(rem||{}).forEach(function(k){var r=rem[k],l=S.store[k];if(!r||!r.v)return;if(!l){S.store[k]={name:r.name||k,v:r.v,t:r.t||Date.now()};ch=true;return}l.v=l.v||{};var x=l.x||{};Object.keys(r.v).forEach(function(id){if(!l.v[id]&&!x[id]){l.v[id]=r.v[id];ch=true}})});
   return ch;
 }
 
@@ -700,6 +703,22 @@ function pickName(name){
   S.pos={};var first=firstOpen();
   S.idx=first>=ITEMS.length?0:first;
   S.tab="view";render();
+  pullRemote();
+}
+
+/* подтянуть прежние ответы этого имени из таблицы и слить с локальными */
+function pullRemote(){
+  if(!S.db||!S.uid)return Promise.resolve();
+  var done=false,to=setTimeout(function(){done=true},10000);
+  return S.db.doc("votes/"+S.uid).get().then(function(snap){
+    clearTimeout(to);if(done)return;
+    var rem=snap.exists?((snap.data()||{}).voters||{}):{};
+    var ch=mergeRemote(rem);
+    if(ch){persist();if(S.slug&&S.store[S.slug]&&S.tab==="view"){if(!CAT.custom){var f=firstOpen();S.idx=f>=ITEMS.length?0:f}render()}}
+    var need=Object.keys(S.store).some(function(k){var l=S.store[k],r=rem[k];return !r||Object.keys(l.v||{}).some(function(id){return (r.v||{})[id]!==l.v[id]})||Object.keys(l.x||{}).length});
+    if(need&&Object.keys(S.store).length)schedSync();
+    else setSync(S.canWrite===false?"local":"ok");
+  },function(){clearTimeout(to)});
 }
 
 /* ---------- события ---------- */
@@ -778,15 +797,7 @@ document.addEventListener("touchend",function(e){
       S.uid=x[0];S.admin=!!x[1];S.canWrite=x[2]===false?false:null;
       if(S.admin){if(!S.slug){S.tab="sum";$("overlay").innerHTML=""}render()}
       if(!S.uid){S.canWrite=false;return}
-      var done=false,to=setTimeout(function(){done=true},10000);
-      return db.doc("votes/"+S.uid).get().then(function(snap){
-        clearTimeout(to);if(done)return;
-        var rem=snap.exists?((snap.data()||{}).voters||{}):{};
-        var ch=mergeRemote(rem);
-        if(ch){persist();if(!S.slug||!S.store[S.slug]){}else{ if(S.tab==="view"&&S.idx>=0)render()}}
-        if(JSON.stringify(rem)!==JSON.stringify(S.store)&&Object.keys(S.store).length)schedSync();
-        else setSync(S.canWrite===false?"local":"ok");
-      },function(){clearTimeout(to)});
+      return pullRemote();
     });
   }).catch(function(){});
 })();

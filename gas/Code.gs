@@ -26,33 +26,63 @@ function sheet_() {
   return sh;
 }
 
-// voters: {key:{name, v:{id:'y'|'m'|'n'}}}; names: {id: 'Производитель Модель'}
+// voters: {key:{name, v:{id:'y'|'m'|'n'}, x:{id:1}}}; names: {id: 'Производитель Модель'}
+// Ответы сливаются по каждому варианту: прежние ответы этого имени в других категориях
+// не трогаются. Удаляется только то, что пришло в x (ответ сняли повторным нажатием).
 function saveVotes(voters, names) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var sh = sheet_();
-    var keys = Object.keys(voters || {}).map(function (k) { return String(k).slice(0, 40); });
-    if (!keys.length) return 'ok';
+    if (!Object.keys(voters || {}).length) return 'ok';
     var last = sh.getLastRow();
     var rows = last > 1 ? sh.getRange(2, 1, last - 1, COLS).getValues() : [];
-    var keep = rows.filter(function (r) { return keys.indexOf(String(r[2])) < 0; });
-    keep.forEach(function (r) { if (!r[6] && r[3] !== '') r[6] = category_(r[3]); });
+    rows.forEach(function (r) { if (!r[6] && r[3] !== '') r[6] = category_(r[3]); });
     var now = Utilities.formatDate(new Date(), 'Europe/Andorra', 'yyyy-MM-dd HH:mm');
-    Object.keys(voters).forEach(function (k) {
-      var o = voters[k] || {}, v = o.v || {};
+    Object.keys(voters).forEach(function (k0) {
+      var k = String(k0).slice(0, 40), o = voters[k0] || {}, v = o.v || {}, x = o.x || {};
       var name = String(o.name || k).slice(0, 40);
-      Object.keys(v).forEach(function (id) {
-        if (!LABEL[v[id]]) return;
-        keep.push([now, name, String(k).slice(0, 40), String(id).slice(0, 40), String((names || {})[id] || id).slice(0, 120), LABEL[v[id]], category_(id)]);
+      var at = {};
+      rows = rows.filter(function (r) {
+        if (String(r[2]) !== k) return true;
+        var id = String(r[3]);
+        if (x[id] && !v[id]) return false;          // ответ сняли
+        if (at[id]) return false;                   // дубль
+        at[id] = r; return true;
+      });
+      Object.keys(v).forEach(function (id0) {
+        if (!LABEL[v[id0]]) return;
+        var id = String(id0).slice(0, 40), lab = LABEL[v[id0]], r = at[id];
+        var nm = String((names || {})[id0] || id).slice(0, 120);
+        if (r) {
+          if (r[5] !== lab) { r[0] = now; r[5] = lab; }
+          r[1] = name; if ((names || {})[id0]) r[4] = nm;
+        } else {
+          rows.push([now, name, k, id, nm, lab, category_(id)]);
+        }
       });
     });
     if (last > 1) sh.getRange(2, 1, last - 1, COLS).clearContent();
-    if (keep.length) sh.getRange(2, 1, keep.length, COLS).setValues(keep);
+    if (rows.length) sh.getRange(2, 1, rows.length, COLS).setValues(rows);
     return 'ok';
   } finally {
     lock.releaseLock();
   }
+}
+
+// Прежние ответы для имён, под которыми голосуют в этом браузере (без пароля, только эти имена).
+function getMine(keys) {
+  keys = (keys || []).slice(0, 20).map(function (k) { return String(k).slice(0, 40); });
+  var sh = sheet_(), last = sh.getLastRow();
+  var rows = last > 1 ? sh.getRange(2, 1, last - 1, 6).getValues() : [];
+  var code = {'Нравится': 'y', 'Возможно': 'm', 'Не подходит': 'n'};
+  var out = {};
+  rows.forEach(function (r) {
+    var k = String(r[2]); if (keys.indexOf(k) < 0) return;
+    var o = out[k] || (out[k] = {name: String(r[1]), v: {}});
+    if (code[r[5]]) o.v[String(r[3])] = code[r[5]];
+  });
+  return out;
 }
 
 function checkPassword(pw) { return !!PASSWORD && pw === PASSWORD; }
@@ -80,6 +110,7 @@ function doPost(e) {
     if (req.action === 'save') result = saveVotes(d.voters, d.names);
     else if (req.action === 'check') result = checkPassword(d.pw);
     else if (req.action === 'all') result = getAll(d.pw);
+    else if (req.action === 'mine') result = getMine(d.keys);
     else throw new Error('unknown action');
     out = {result: result};
   } catch (err) {
