@@ -36,10 +36,20 @@ items += [
  vu("vu9","Бежевый бархат, 2 ящика","cama-tapizada-de-140-x-200-cm-con-2-cajones-ajustables-terciopelo-frances-beige-colchon-no-incluido",247.99,1450,2105,970,[DRW,SOFT],"Бархат, 2 ящика (продавец-партнёр площадки)","5292/5292254/large/0/70912775.webp"),
  vu("vu10","Бежевый бархат, подъёмная","cama-de-140-x-200-cm-con-canape-estructura-de-cama-con-cabecero-terciopelo-beige",223.19,1450,2120,1070,[LIFT,SOFT],"Бархат, подъёмное основание (продавец-партнёр площадки)","4509/4509156/large/0/53326498.webp"),
 ]
+# Дополнительно: испанские стандарты 135 и 150 (в конце вкладки)
+NB = "Без изголовья"
+items += [
+ dict(id="es1", shop="Sklum", mat_size="135 × 190", name="LOREA, шенилл цвета топлёного молока", url="https://www.sklum.com/es/comprar-camas/177333-cama-con-canape-abatible-tapizada-lorea.html?id_c=433505", price=309.95, old=329.95, W=1450, L=2060, H=None, tags=[LIFT, SOFT], mat="Шенилл, подъёмное основание. Есть цвет шалфей", src="https://cdn.sklum.com/es/4995507-large_default/cama-con-canape-abatible-tapizada-lorea.jpg"),
+ dict(id="es2", shop="Sklum", mat_size="150 × 190", name="LOREA, шенилл цвета топлёного молока", url="https://www.sklum.com/es/comprar-camas/177333-cama-con-canape-abatible-tapizada-lorea.html?id_c=433513", price=364.95, old=None, W=1600, L=2060, H=None, tags=[LIFT, SOFT], mat="Шенилл, подъёмное основание. Есть цвет шалфей", src="https://cdn.sklum.com/es/4995691-large_default/cama-con-canape-abatible-tapizada-lorea.jpg"),
+ dict(id="es3", shop="Sklum", mat_size="135 × 190", name="WINSELET, молочный «барашек»", url="https://www.sklum.com/es/comprar-camas/168732-cama-con-canape-abatible-en-tela-winselet.html?id_c=609872", price=289.95, old=429.95, W=1550, L=2130, H=1000, tags=[LIFT, SOFT], mat="Ткань «барашек», изголовье 100 см, подъёмное основание", src="https://cdn.sklum.com/es/4865405-large_default/cama-con-canape-abatible-en-tela-winselet.jpg"),
+ dict(id="es4", shop="Kave Home", mat_size="150 × 200", name="NELZI, кремовый шенилл, без изголовья", url="https://kavehome.com/es/es/p/canape-abatible-desenfundable-nelzi-chenilla-crudo-para-colchon-de-150-x-200-cm-fsc-100", price=649, old=None, W=1600, L=2100, H=330, tags=[LIFT, NB, "Чехол снимается"], mat="Шенилл, съёмный чехол, короб 144 × 194 × 28 см", src="https://d.media.kavehome.com/image/upload/v1761907902/products/N02721NR39_1V01.jpg"),
+ dict(id="es5", shop="Kave Home", mat_size="150 × 190", name="MATTERS, бежевый, без изголовья", url="https://kavehome.com/es/es/p/canape-abatible-matters-beige-para-colchon-de-150-x-190-cm", price=729, old=None, W=1500, L=1900, H=360, tags=[LIFT, NB, "Чехол снимается"], mat="Ткань с защитой от пятен, съёмный чехол, короб 144 × 184 × 28 см", src="https://d.media.kavehome.com/image/upload/v1732021094/products/D082VA12_1V01.jpg"),
+ dict(id="es6", shop="Vente-unique", mat_size="150 × 190", name="Descansin, бежевый, без изголовья", url="https://www.vente-unique.es/p/canape-abatible-150-x-190-cm-color-beige-con-subida-a-domicilio-reforzado-gran-almacenaje-descansin", price=379, old=None, W=1500, L=1900, H=380, tags=[LIFT, NB], mat="Тканевая обивка, усиленный короб; доставка с подъёмом в квартиру", src="https://cdn1.vente-unique.com/thumbnails/product/3885/3885314/large/0/49186278.webp"),
+]
 out = []
 for it in items:
-    dims = f"{it['W']/10:g} × {it['L']/10:g}" + (f" × {it['H']/10:g}" if it['H'] else "") + " см, Ш × Д × В · матрас 140 × 200"
-    out.append({"id": "bed:"+it["id"], "maker": "Кровать · "+it["shop"], "name": it["name"], "photo": it["src"],
+    dims = f"{it['W']/10:g} × {it['L']/10:g}" + (f" × {it['H']/10:g}" if it['H'] else "") + " см, Ш × Д × В · матрас "+it.get("mat_size","140 × 200")
+    out.append({"id": "bed:"+it["id"], "maker": ("Кровать · " if "mat_size" not in it else "Матрас "+it["mat_size"]+" · ")+it["shop"], "name": it["name"], "photo": it["src"],
                 "price": it["price"], "old": it["old"], "usd": False, "pfrom": False, "url": it["url"], "dims": dims.replace(".", ","),
                 "W": it["W"], "L": it["L"], "H": it["H"], "tags": it["tags"], "check": False, "mat": it["mat"]})
 if sys.argv[1:] == ["js"]:
