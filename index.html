@@ -239,7 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   var db={
     doc:function(){return{
       get:function(){var ks=Object.keys((window.S&&S.store)||{});if(!ks.length)return Promise.resolve({exists:false,data:function(){return{}}});return call("mine",{keys:ks}).then(function(v){v=v||{};return{exists:Object.keys(v).length>0,data:function(){return{voters:v}}}})},
-      set:function(d){var names={};(window.ALLITEMS||window.ITEMS||[]).forEach(function(p){names[p.id]=p.maker+" "+p.name});Object.keys(d.voters||{}).forEach(function(k){Object.keys((d.voters[k]||{}).v||{}).forEach(function(id){if(/^combo:/.test(id)&&window.comboName)names[id]=window.comboName(id)})});return call("save",{voters:d.voters||{},names:names})}
+      set:function(d){var names={};(window.ALLITEMS||window.ITEMS||[]).forEach(function(p){names[p.id]=p.maker+" "+p.name});Object.keys(d.voters||{}).forEach(function(k){Object.keys((d.voters[k]||{}).v||{}).forEach(function(id){if(/^combo:/.test(id)&&window.comboName)names[id]=window.comboName(id);var mb=(d.voters[k]||{}).mb||{};if(/^mbed:/.test(id)&&mb[id]&&window.MBASES&&MBASES[mb[id]])names[id]=(names[id]||id)+" + основание "+MBASES[mb[id]].n})});return call("save",{voters:d.voters||{},names:names})}
     }},
     collection:function(){return{get:function(){
       function go(){return call("all",{pw:ADMINPW}).then(function(v){return{docs:[{id:"all",data:function(){return{voters:v}}}]}})}
@@ -332,7 +332,8 @@ function sum(a){return a.reduce(function(x,y){return x+y},0)}
 
 /* ---------- комплект и цена ---------- */
 function partsOf(p){return p.set?p.set.w:[p.w]}
-function mbBase(p){var k=S&&S.mb&&p.bases.indexOf(S.mb)>=0?S.mb:p.bases[0];return MBASES[k]}
+function mbKey(){return S&&S.mb&&MBASES[S.mb]?S.mb:Object.keys(MBASES)[0]}
+function mbBase(p){var k=p.bases.indexOf(mbKey())>=0?mbKey():p.bases[0];return MBASES[k]}
 function mbView(p){var b=mbBase(p),q={};for(var k in p)q[k]=p[k];
   q.price=Math.round((p.price+b.price)*100)/100;delete q.bases;
   q.note=fmt(p.price)+' € изголовье + '+fmt(b.price)+' € основание '+b.n;
@@ -502,6 +503,7 @@ function setVote(id,val){
   var m=me();if(!m)return;
   m.x=m.x||{};
   if(m.v[id]===val){delete m.v[id];m.x[id]=1} else {m.v[id]=val;delete m.x[id]}
+  if(/^mbed:/.test(id)&&window.MBASES){m.mb=m.mb||{};if(m.v[id])m.mb[id]=mbKey();else delete m.mb[id]}
   m.t=Date.now();persist();schedSync();
 }
 var syncTimer=null,syncBusy=false,dirty=false;
@@ -594,6 +596,7 @@ function rowHtml(p,v){
   if(p.parts){return '<button class="row-i" data-go="'+ITEMS.indexOf(p)+'"><div class="th"><img src="'+esc(p.pending?CB.base:p.photo)+'" alt="" loading="lazy"></div><div class="tx"><b>'+esc(p.maker+' · '+p.name)+'</b><small>'+esc(p.parts.filter(function(x){return x.cat==='Обои'||x.cat==='Шторы'}).map(function(x){return x.name.split(' — ').pop().split(', ').pop()}).join(' · '))+'</small></div><span class="pill '+(v||'z')+'">'+(v?VL[v]:'Без ответа')+'</span></button>'}
   var t=totalOf(p);
   var pr=t===null?"цена по запросу":(p.pfrom?"от ":"")+fmt(t)+" €";
+  if(p.bases){var mm=me(),bk=mm&&mm.mb&&mm.mb[p.id]||mbKey(),bb=MBASES[bk];if(bb){t=Math.round((p.price+bb.price)*100)/100;pr=fmt(t)+" € · основание "+bb.n}}
   return '<button class="row-i" data-go="'+ITEMS.indexOf(p)+'"><div class="th">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy">':'')+'</div><div class="tx"><b>'+esc(p.maker+" "+p.name)+'</b><small>'+esc(pr+(p.set?" · "+p.set.w.length+" "+(p.id==="oka"?"ячейки":"блока"):""))+'</small></div><span class="pill '+(v||"z")+'">'+(v?VL[v]:"Без ответа")+'</span></button>';
 }
 function summaryText(){
@@ -754,7 +757,7 @@ document.addEventListener("click",function(e){
   if(b.id==="cblike"){var id=cbId();setVote(id,"y");var y2=window.scrollY;renderCombo();window.scrollTo(0,y2);return}
   if(b.dataset.cbgo){var q=/^combo:(w\d)(c\d)(t\d)$/.exec(b.dataset.cbgo);S.cb={w:q[1],c:q[2],t:q[3]};lsSet("gs.cb.v1",S.cb);S.tab="view";render();window.scrollTo(0,0);return}
   if(b.dataset.cbdel){setVote(b.dataset.cbdel,"y");renderComboMine();return}
-  if(b.dataset.mb){S.mb=b.dataset.mb;lsSet("gs.mb.v1",S.mb);var ym=window.scrollY,inm=document.querySelector('#view .card .in'),im2=inm?inm.scrollTop:0;renderView();window.scrollTo(0,ym);inm=document.querySelector('#view .card .in');if(inm)inm.scrollTop=im2;return}
+  if(b.dataset.mb){S.mb=b.dataset.mb;lsSet("gs.mb.v1",S.mb);var cm=me(),cp=ITEMS[S.idx];if(cm&&cp&&cp.bases&&cm.v[cp.id]){cm.mb=cm.mb||{};if(cm.mb[cp.id]!==S.mb){cm.mb[cp.id]=S.mb;cm.t=Date.now();persist();schedSync()}}var ym=window.scrollY,inm=document.querySelector('#view .card .in'),im2=inm?inm.scrollTop:0;renderView();window.scrollTo(0,ym);inm=document.querySelector('#view .card .in');if(inm)inm.scrollTop=im2;return}
   if(b.dataset.alt!==undefined){S.alt=b.dataset.alt==="1";lsSet("gs.alt.v1",S.alt);var yy=window.scrollY,ins=document.querySelector('#view .card .in'),is=ins?ins.scrollTop:0;renderView();window.scrollTo(0,yy);ins=document.querySelector('#view .card .in');if(ins)ins.scrollTop=is;return}
   if(b.matches(".tab")){S.tab=b.dataset.t;render();window.scrollTo(0,0);return}
   if(b.id==="who"){openGate();return}
