@@ -5,12 +5,11 @@ V = "https://www.vente-unique.es/p/"
 C = "https://cdn1.vente-unique.com/thumbnails/product/"
 
 # Зеркала: ориентир KARE Ombra (чёрный металл 80×200), Cleo (тонкая рама из дуба 70×200), Opera (латунь, скруглённый верх 80×190).
-# Нужно 70–80 × 190–200. Точно в размер на сайте только MYRA и ELVIRE, дальше — самые близкие по стилю 170–185 см.
+# Нужно 70–80 × 190–200, не больше 80 × 200, только настенные (на опоре-ноге не подходят). Точно в размер на сайте только MYRA и ELVIRE, дальше — самые близкие по стилю 170–185 см.
 FIT, NEAR, LOW = "Точно в размер", "Чуть ниже: 175–185 см", "Ниже: 170 см"
 M = [
  ("m1","MYRA, тонкая чёрная алюминиевая рама","myra-gran-espejo-rectangular-de-aluminio-an-70-x-alt-200-cm-negro-myra",149.99,None,70,3,200,[FIT,"Чёрный металл","Как Ombra"],"Алюминий, чёрный, прямоугольное","4219/4219267/large/0/69020099.webp"),
  ("m2","ELVIRE, серебристая рама с молдингом","gran-espejo-elvire-madera-de-eucalipto-80-x-190-cm-plateado",99.99,109.99,80,3.5,190,[FIT,"Классика"],"Эвкалипт и МДФ, серебро","113/113709/large/0/68414473.webp"),
- ("m3","Чёрный металл, скруглённые углы","espejo-de-pie-marco-de-metal-180-x-80-cm-curvo-para-salon-o-vestidor-negro",183.30,None,80,None,180,[NEAR,"Чёрный металл","Напольное или на стену"],"Алюминиевый сплав, чёрный, закалённое стекло (продавец-партнёр площадки)","4764/4764997/large/8/67890564.webp"),
  ("m4","Чёрная алюминиевая рама, 177 × 77","espejo-de-pie-curvo-177-x-77-cm-marco-de-aleacion-de-aluminio-vidrio-templado-tamano-grande-negro",184.90,None,77,2,177,[NEAR,"Чёрный металл","Напольное или на стену"],"Алюминиевый сплав, чёрный, закалённое стекло (продавец-партнёр площадки)","4815/4815083/large/0/59624269.webp"),
  ("m5","ISIDORE, «окно» в чёрной металлической раме","isidore-espejo-ventana-de-metal-an-80-x-alt-180-cm-isidore",179.99,None,80,3,180,[NEAR,"Чёрный металл","С переплётом"],"Металл 2 мм, чёрный, зеркало с переплётом-окном","4865/4865750/large/0/71357165.webp"),
  ("m6","SAULLCET, чёрная деревянная рама","espejo-saullcet-negro",319.99,None,75,4,175,[NEAR,"Чёрный"],"Павловния, чёрная краска, прямоугольное (Beliani)","3707/3707987/large/0/66928770.webp"),
@@ -21,13 +20,14 @@ M = [
  ("m11","Золотистая тонкая рама, 177 × 77","espejo-de-pie-rectangular-177x77-cm-con-marco-dorado-diseno-minimalista-y-moderno",164.01,210.08,77,1.5,177,[NEAR,"Золото / латунь","Напольное или на стену"],"Рама пластик под золото, минималистичная (продавец-партнёр площадки)","4817/4817610/large/0/59798743.webp"),
  ("m12","HELOISE, белая рама","heloise-gran-espejo-de-madera-de-paulownia-l-80-x-h-180-cm-blanco-mate-heloise",149.99,None,80,None,180,[NEAR,"Светлое"],"Павловния, матовый белый","3688/3688146/large/0/69020092.webp"),
  ("m13","BIOLLET, светлое дерево","espejo-180-madera-clara-biollet",299.99,None,80,3,180,[NEAR,"Дерево","Как Cleo"],"Павловния, светлое дерево (Beliani)","3172/3172346/large/0/66928897.webp"),
- ("m14","TAEKO, органичная форма, светлое дерево","taeko-espejo-organico-de-madera-de-hevea-an-85-x-alt-185-cm-natural-claro-taeko",169.99,None,85,2.5,185,[NEAR,"Дерево","Мягкая форма"],"Массив гевеи, светлый натуральный, волнистый контур. Шире на 5 см","4865/4865763/large/0/70664259.webp"),
  ("m15","HARVIL, органичная форма, сосна","harvil-gran-espejo-mural-organico-de-madera-de-pino-l-68-x-a-178-cm-natural-harvil",169.99,None,68,2.5,178,[NEAR,"Дерево","Мягкая форма"],"Сосна, натуральный, мягкий контур. Уже на 2 см","3704/3704265/large/0/56080004.webp"),
  ("m16","Чёрная рама с LED-подсветкой","espejo-de-pie-o-de-pared-rectangular-de-70-x-170-cm-con-led-modelo-neva-negro",209.00,None,70,4,170,[LOW,"Чёрный металл","Подсветка"],"Металл, чёрный, LED с тремя оттенками света (Petits-Meubles)","5233/5233498/large/0/68975722.webp"),
  ("m17","SELUR, тонкая чёрная рама","espejo-de-pared-con-marco-negro-170x65cm-diseno-moderno-selur",158.98,None,65,None,170,[LOW,"Чёрный"],"Тонкая чёрная рама (продавец-партнёр площадки)","4837/4837547/large/0/60599264.webp"),
  ("m18","SHANGI, арка, чёрный","gran-espejo-arqueado-de-madera-de-paulownia-l-65-x-a-170-cm-negro-shangi",109.99,None,65,None,170,[LOW,"Арка","Чёрный"],"Павловния, чёрный, верх аркой","2747/2747213/large/0/69037772.webp"),
  ("m19","MOKAI, органичная форма, орех","mokai-gran-espejo-organico-de-madera-de-hevea-an-70-x-alt-170-cm-color-nogal-mokai",189.99,199.99,70,4,170,[LOW,"Дерево","Мягкая форма"],"Массив гевеи цвета ореха, скруглённый контур","4865/4865761/large/0/70664250.webp"),
  ("m20","Золотистая алюминиевая рама, 180 × 80","espejo-de-pie-de-180-x-80-cm-marco-de-aluminio-dorado-espejo-de-pared-moderno-para-colocar-de-pie-o-colgar",214.96,None,80,None,180,[NEAR,"Золото / латунь","Напольное или на стену"],"Алюминий, золото (продавец-партнёр площадки)","4730/4730177/large/0/56562771.webp"),
+ ("m21","Золотистая алюминиевая рама с крючками, 177 × 77","espejo-de-pie-177-x-77-cm-espejo-autoportante-se-puede-colgar-o-apoyar-en-la-pared-espejo-de-pie-grande-dorado",173.60,None,77,None,177,[NEAR,"Золото / латунь"],"Алюминиевый сплав, золото, сзади крючки для стены, складная опора снимается (продавец-партнёр площадки)","4815/4815080/large/0/59624229.webp"),
+ ("m22","Тонкая чёрная рама, 165 × 60","espejo-de-cuerpo-entero-con-marco-fino-negro-165-x-60-cm-espejo-grande-de-pie-para-dormitorio-vestidor-y-espejo-de-pared",251.04,None,60,None,165,["Ниже: 165 см","Чёрный металл"],"Тонкая чёрная рама, вешается на стену (продавец-партнёр площадки)","4053/4053313/large/0/68200316.webp"),
 ]
 
 # Обувницы: ориентир Maisons du Monde — узкие (19 см) закрытые с откидными секциями, ~100 × 95 см; низ открытый или высокие ножки.
