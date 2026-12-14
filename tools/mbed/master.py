@@ -1,4 +1,4 @@
-# Источник данных вкладок «Мастер: основание» и «Мастер: изголовье»: python3 tools/mbed/master.py js -> строки var MBASE=…; var MHEAD=… для index.html.
+# Источник данных вкладок «Мастер: основание», «Мастер: изголовье», «Мастер: готовые»: python3 tools/mbed/master.py js -> var MBASE, MHEAD, MREADY для index.html.
 # Всё с vente-unique.es, фото прямо с CDN магазина. Бриф Alex (14.12): матрас 180 × 200, подъёмный механизм, кровать не шире 190 см.
 # Готовые кровати 180 × 200 с мягким изголовьем шириной до 190 см на сайте есть только в обычной ткани (SARANELI 188, NAYOLA 189,
 # RIBIOLA 188, PACURO 188, JUSTANI 190); в букле все шире (195–246). Поэтому основание и изголовье выбираются раздельно, на двух вкладках.
@@ -104,6 +104,26 @@ HEADS = [
    ("Бежевый","cabecero-tapizado-capri-acualine-190x120x12-cm-moonia",349.00,"5194/5194938/large/0/68350333.webp")]),
 ]
 
+# Готовые кровати 180 × 200 с подъёмом и изголовьем из обычной ткани (не букле), не шире 190 см (Alex, 14.12: добавить отдельной вкладкой)
+READY = [
+ ("saraneli","SARANELI",1880,2130,1030,"Ткань, стёганое изголовье, подъёмное основание",[
+   ("Бежевый","saraneli-canape-abatible-180-x-200-cm-tela-beige-saraneli",319.99,"4521/4521230/large/0/65874971.webp"),
+   ("Светло-серый","saraneli-canape-abatible-180-x-200-cm-tela-gris-claro-saraneli",319.99,"4521/4521229/large/0/68309795.webp"),
+   ("Тауп","saraneli-canape-abatible-180-x-200-cm-tela-topo-saraneli",319.99,"4914/4914115/large/0/68573667.webp")]),
+ ("nayola","NAYOLA",1890,2210,1020,"Вельвет, подъёмное основание",[
+   ("Бежевый","nayola-canape-abatible-180-x-200-cm-pana-beige-nayola",379.99,"4170/4170993/large/0/65873110.webp"),
+   ("Серый","nayola-canape-abatible-180-x-200-cm-pana-gris-nayola",379.99,"4170/4170990/large/0/59392175.webp"),
+   ("Хвойно-зелёный","nayola-canape-abatible-180-x-200-cm-pana-verde-pino-nayola",379.99,"4914/4914118/large/0/68191836.webp")]),
+ ("ribiola","RIBIOLA",1880,2130,1100,"Фактурная ткань, высокое изголовье 110 см, подъёмное основание",[
+   ("Бежевый","ribiola-canape-abatible-180-x-200-cm-tela-texturizada-beige-ribiola",329.99,"4794/4794096/large/0/61746021.webp"),
+   ("Антрацит","ribiola-canape-abatible-180-x-200-cm-tela-texturizada-gris-antracita-ribiola",329.99,"4794/4794169/large/0/69097284.webp")]),
+ ("pacuro","PACURO с подсветкой",1880,2140,1000,"Фактурная ткань, LED-подсветка, подъёмное основание, короб 180 × 200 × 30 см",[
+   ("Тауп","pacuro-canape-abatible-180-x-200-cm-con-leds-tela-texturizada-topo-pacuro",329.99,"5062/5062654/large/0/70193910.webp")]),
+ ("justani","JUSTANI",1900,2130,1060,"Фактурная ткань, подъёмное основание, ровно 190 см",[
+   ("Кремовый","justani-canape-abatible-de-180-x-200-cm-tela-texturizada-crema-justani",569.99,"3052/3052294/large/0/66568729.webp"),
+   ("Серый","justani-canape-abatible-de-180-x-200-cm-tela-texturizada-gris-justani",569.99,"3797/3797410/large/0/66568805.webp")]),
+]
+
 def card(cat, maker, id_, name, W, H, mat, tags, vs, dims):
     vars_ = [{"n": n, "photo": C+img, "price": pr, "old": None, "url": V+slug} for n, slug, pr, img in vs]
     v0 = vars_[0]
@@ -123,9 +143,12 @@ base = [card("mbase", "Основание с подъёмом · Vente-unique", 
              f"{cm(W)} × {cm(L)} × {cm(H)} см, Ш × Д × В") for i, n, W, L, H, mat, vs in BASES]
 head = [card("mhead", "Изголовье · Vente-unique", i, n, W, H, mat, head_tags(tag, vs), vs, f"{cm(W)} × {cm(H)} см, Ш × В")
         for i, n, tag, W, H, mat, vs in HEADS]
-assert all(x["W"] <= 1900 for x in base + head)
+ready = [card("mready", "Готовая кровать · Vente-unique", i, n, W, H, mat, ["Подъёмный механизм", "Ткань", "Матрас 180 × 200"], vs,
+              f"{cm(W)} × {cm(L)} × {cm(H)} см, Ш × Д × В") for i, n, W, L, H, mat, vs in READY]
+assert all(x["W"] <= 1900 for x in base + head + ready)
 if sys.argv[1:] == ["js"]:
     print("var MBASE=" + json.dumps(base, ensure_ascii=False) + ";")
     print("var MHEAD=" + json.dumps(head, ensure_ascii=False) + ";")
+    print("var MREADY=" + json.dumps(ready, ensure_ascii=False) + ";")
 else:
     print(len(base), len(head), sum(len(x.get("vars") or [1]) for x in base + head))
