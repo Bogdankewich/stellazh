@@ -12,7 +12,7 @@ M = [
  ("m4","Тонкая алюминиевая рама, 177 × 77","espejo-de-pie-curvo-177-x-77-cm-marco-de-aleacion-de-aluminio-vidrio-templado-tamano-grande-negro",184.90,None,77,2,177,[NEAR,"Чёрный металл","Золото / латунь","Вешается на стену"],"Алюминиевый сплав, закалённое стекло, сзади крючки, складная опора (продавец-партнёр площадки)","4815/4815083/large/0/59624269.webp"),
  ("m5","ISIDORE, «окно» в чёрной металлической раме","isidore-espejo-ventana-de-metal-an-80-x-alt-180-cm-isidore",179.99,None,80,3,180,[NEAR,"Чёрный металл","С переплётом"],"Металл 2 мм, чёрный, зеркало с переплётом-окном","4865/4865750/large/0/71357165.webp"),
  ("m6","SAULLCET, чёрная деревянная рама","espejo-saullcet-negro",319.99,None,75,4,175,[NEAR,"Чёрный"],"Павловния, чёрная краска, прямоугольное (Beliani)","3707/3707987/large/0/66928770.webp"),
- ("m7","EZAREL, арка","ezarel-gran-espejo-arco-de-madera-de-paulownia-an-80-x-alt-180-cm-negro-ezarel",139.99,None,80,2.9,180,[NEAR,"Арка","2 цвета"],"Павловния, матовый, верх аркой","4218/4218053/large/0/69037781.webp"),
+ ("m7","EZAREL, арка","ezarel-gran-espejo-arco-de-madera-de-paulownia-an-80-x-alt-180-cm-negro-ezarel",139.99,None,80,2.9,180,[NEAR,"Арка"],"Павловния, матовый, верх аркой","4218/4218053/large/0/69037781.webp"),
  ("m10","Золотистая тонкая рама, 180 × 80","espejo-de-pie-marco-de-metal-180-x-80-cm-rectangular-para-salon-o-vestidor-dorado",179.70,None,80,None,180,[NEAR,"Золото / латунь","Напольное или на стену"],"Металл, золото, прямоугольное (продавец-партнёр площадки)","4786/4786493/large/0/58441583.webp"),
  ("m11","Золотистая тонкая рама, 177 × 77","espejo-de-pie-rectangular-177x77-cm-con-marco-dorado-diseno-minimalista-y-moderno",164.01,210.08,77,1.5,177,[NEAR,"Золото / латунь","Напольное или на стену"],"Рама пластик под золото, минималистичная (продавец-партнёр площадки)","4817/4817610/large/0/59798743.webp"),
  ("m13","BIOLLET, светлое дерево","espejo-180-madera-clara-biollet",299.99,None,80,3,180,[NEAR,"Дерево","Как Cleo"],"Павловния, светлое дерево (Beliani)","3172/3172346/large/0/66928897.webp"),
@@ -80,7 +80,6 @@ def rows(src, cat, maker, extra=None):
             base, extra = COL[id_]
             it["vars"] = [{"n": base, "photo": it["photo"], "price": price, "old": old, "url": url, "mat": mat, "dims": dims}] + \
                 [{"n": n, "photo": C+im, "price": pr, "old": ol, "url": V+sl, "mat": mt or mat, "dims": dimstr(w, d, h)} for n, sl, pr, ol, w, d, h, im, mt in extra]
-            it["tags"] = it["tags"] + ([] if "2 цвета" in it["tags"] else [f"{len(it['vars'])} цвета"])
         out.append(it)
     return out
 mir = rows(M, "mir", "Зеркало · Vente-unique")
