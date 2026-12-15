@@ -90,7 +90,7 @@ aside i.u{background:var(--rust);border-color:var(--rust)}aside i.a{background:#
 <aside id="side"></aside>
 <main class="wrap">
  <h1>Открытые вопросы</h1>
- <p class="lead">Квартира Галины. Выбери вариант и нажми «Отправить», либо просто напиши комментарий. Если вопрос закрыт, нажми «Решено». Ответы сразу сохраняются, новые вопросы появляются здесь же.</p>
+ <p class="lead">Квартира Галины. Выбери вариант и нажми «Отправить», либо просто напиши комментарий. После ответа вопрос пропадает из списка. Новые вопросы появляются здесь же.</p>
  <div id="list"></div>
  <p class="foot" id="foot"></p>
 </main>
@@ -100,7 +100,7 @@ aside i.u{background:var(--rust);border-color:var(--rust)}aside i.a{background:#
 <script>
 (function(){
 var API="https://script.google.com/macros/s/AKfycbxvyx2dNUykQD08biH0fTlAsZfYtVy61Lpaz347PkQwCBHu40dOyMfLHMHqmIfLu8GN-w/exec";
-var LOG=[],FILTER=location.hash==="#done"?"done":location.hash==="#answered"?"answered":"open",SEL={},SEEN={};
+var LOG=[],FILTER="open",SEL={},SEEN={};
 try{SEEN=JSON.parse(localStorage.getItem("katyaSeen")||"{}")}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtD(d){var m=String(d).match(/(\d{4})-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/);return m?m[3]+"."+m[2]+(m[4]?" "+m[4]:""):d}
@@ -115,8 +115,7 @@ function bucket(q,s){return s.done?"done":s.answered?"answered":"open"}
 function nav(){
  var c={open:0,answered:0,done:0};
  QUESTIONS.forEach(function(q){c[bucket(q,state(q))]++});
- var L=[["open","Ждут ответа"],["answered","Есть ответ"],["done","Решено"]];
- document.getElementById("nav").innerHTML='<button class="tog" data-tog="1">☰ Список</button>'+L.map(function(l){return'<button data-f="'+l[0]+'" class="'+(FILTER===l[0]?"on":"")+'">'+l[1]+"<b>"+c[l[0]]+"</b></button>"}).join("");
+ document.getElementById("nav").innerHTML='<button class="tog" data-tog="1">☰ Список</button><button class="on" data-top="1">Ждут ответа<b>'+c.open+"</b></button>";
 }
 function card(q){
  var s=state(q),h="",isNew=!SEEN[q.id];
@@ -154,10 +153,11 @@ function sideList(){
  var g={},order=ROOMS.slice();
  QUESTIONS.forEach(function(q){var r=q.room||"Другое";if(order.indexOf(r)<0)order.push(r);(g[r]=g[r]||[]).push(q)});
  var h="";
- order.forEach(function(r){if(!g[r])return;h+="<h4>"+esc(r)+"</h4>";
-  g[r].forEach(function(q){var s=state(q),b=bucket(q,s),c=b==="done"?"ok":b==="answered"?"a":q.urgent?"u":"";
+ order.forEach(function(r){if(!g[r])return;var hh="<h4>"+esc(r)+"</h4>";
+  g[r]=g[r].filter(function(q){return bucket(q,state(q))==="open"});if(!g[r].length)return;
+  h+=hh;g[r].forEach(function(q){var s=state(q),b=bucket(q,s),c=q.urgent?"u":"";
    h+='<a href="#'+esc(q.id)+'" data-go="'+esc(q.id)+'" class="'+(b==="done"?"d":"")+'"><i class="'+c+'"></i><span>'+esc(q.title)+"</span></a>"})});
- h+='<div class="legend"><span><i class="u"></i>срочно</span><span><i></i>ждёт ответа</span><span><i class="a"></i>есть ответ</span><span><i class="ok"></i>решено</span></div>';
+ h+='<div class="legend"><span><i class="u"></i>срочно</span><span><i></i>ждёт ответа</span></div>';
  document.getElementById("side").innerHTML=h;
 }
 function go(id){
@@ -195,14 +195,14 @@ function send(id,act){
   LOG.push({t:new Date().toISOString().slice(0,16).replace("T"," "),id:id,act:act,choice:choice,comment:comment,who:"Катя"});
   delete SEL[id];render();
   var el=document.getElementById(id);
-  if(!el){var n=document.createElement("p");n.className="empty";n.textContent="Отправлено, спасибо!";document.getElementById("list").prepend(n);setTimeout(function(){n.remove()},2500)}
+  if(!el){var n=document.createElement("p");n.className="empty";n.textContent="Отправлено, спасибо! Вопрос убран из списка.";document.getElementById("list").prepend(n);setTimeout(function(){n.remove()},2500)}
  }).catch(function(e){m.textContent="Не отправилось: "+e.message+". Попробуй ещё раз.";btns.forEach(function(b){b.disabled=false})});
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest("button,[data-z],[data-go]");if(!t)return;
  if(t.dataset.go){e.preventDefault();go(t.dataset.go);return}
  if(t.dataset.tog){document.getElementById("side").classList.toggle("on");return}
- if(t.dataset.f){FILTER=t.dataset.f;history.replaceState(null,"",FILTER==="open"?location.pathname:"#"+FILTER);render();window.scrollTo(0,0);return}
+ if(t.dataset.top){window.scrollTo({top:0,behavior:"smooth"});return}
  if(t.dataset.z){var z=document.getElementById("zoom");z.querySelector("img").src=t.dataset.z;z.classList.add("on");return}
  if(t.dataset.o!=null&&!e.target.closest("a")){var id=t.dataset.q;SEL[id]=SEL[id]===t.dataset.o?"":t.dataset.o;
   document.querySelectorAll('.o[data-q="'+id+'"]').forEach(function(b){b.classList.toggle("sel",b.dataset.o===SEL[id])});return}
