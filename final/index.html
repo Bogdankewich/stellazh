@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Финальный выбор и корзина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE6DC;--card:#F5F0E8;--ink:#2A2825;--muted:#746C60;--accent:#8A6C43;--olive:#5E6040;--rust:#B5482C;--line:#D8CFC0;--on:#F5F0E8}
+@media (prefers-color-scheme:dark){:root{--bg:#1E1D1B;--card:#282825;--ink:#EDE7DB;--muted:#A89F90;--accent:#C2A272;--olive:#A3A67A;--rust:#D9795C;--line:#3A3835;--on:#1E1D1B}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 0;border-bottom:1px solid var(--line)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;line-height:1.1;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:3px 0 0}
+.tabs{display:flex;gap:4px;margin-top:8px}
+.tab{flex:1;border:0;background:none;color:var(--muted);font:500 15px "Instrument Sans",sans-serif;padding:10px 4px 11px;border-bottom:2px solid transparent;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab b{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:var(--on);font-size:12px;line-height:20px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:600;margin:26px 0 2px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.meter{font-size:13px;margin:-4px 0 12px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.meter.over{border-color:var(--rust);color:var(--rust)}
+.list{display:grid;gap:12px}
+.it{display:grid;grid-template-columns:112px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;transition:border-color .2s,box-shadow .2s}
+.it.on{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}
+.ph{width:112px;height:112px;border-radius:10px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:contain}
+.nm{font-weight:600;font-size:15px;line-height:1.3}
+.shop{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:1px}
+.note{font-size:13px;color:var(--muted);margin-top:2px}
+.dl{font-size:13px;margin-top:2px}
+.dl.ok{color:var(--olive)}.dl.bad{color:var(--rust)}
+.pr{font-weight:600;margin-top:4px}.pr small{font-weight:400;color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.take{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px "Instrument Sans",sans-serif;cursor:pointer;min-height:40px}
+.it.on .take{background:var(--olive);border-color:var(--olive);color:var(--on)}
+.qty{display:none;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.it.on .qty{display:inline-flex}
+.qty button{border:0;background:none;color:var(--ink);width:38px;height:38px;font-size:18px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+a.lnk{font-size:13px;color:var(--accent)}
+.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bot .wrap{display:flex;align-items:center;gap:10px}
+.sum{flex:1;font-size:14px;color:var(--muted)}.sum b{display:block;font-size:19px;color:var(--ink)}
+.btn{border:0;background:var(--accent);color:var(--on);border-radius:999px;padding:12px 18px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;min-height:46px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.box ol{margin:4px 0 0;padding-left:20px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.row .t{flex:1;min-width:0;font-size:14px}.row .t b{display:block;font-size:14px}
+.row.done .t{opacity:.55}
+.go{flex:none;border:0;background:var(--accent);color:var(--on);border-radius:999px;padding:9px 12px;font:600 13px "Instrument Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.row.done .go{background:var(--olive)}
+.chk{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--olive);font-size:18px;cursor:pointer}
+.row.done .chk{background:var(--olive);color:var(--on);border-color:var(--olive)}
+.tot{display:flex;justify-content:space-between;font-weight:600;padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+.empty{color:var(--muted);text-align:center;padding:40px 10px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+@media (min-width:560px){.it{grid-template-columns:150px 1fr}.ph{width:150px;height:150px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Финальный выбор</h1>
+  <p class="sub">Отметьте, что берём, и сколько. Потом откройте «Корзину».</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="pick">Выбор</button>
+    <button class="tab" role="tab" data-tab="cart">Корзина</button>
+  </nav>
+</div></header>
+<main class="wrap" id="view"></main>
+<div class="bot"><div class="wrap">
+  <div class="sum" id="sum"></div>
+  <button class="btn" id="next" type="button"></button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbxvyx2dNUykQD08biH0fTlAsZfYtVy61Lpaz347PkQwCBHu40dOyMfLHMHqmIfLu8GN-w/exec";
+var VU="https://www.vente-unique.es/p/", VUC="https://cdn1.vente-unique.com/thumbnails/product/";
+var MDM="https://www.maisonsdumonde.com/ES/es/p/";
+var SHOPS={
+  vu:{name:"Vente-unique",cart:"https://www.vente-unique.es/cart",how:"На странице товара нажмите «Añadir a la cesta», вернитесь сюда и поставьте галочку."},
+  vufr:{name:"Vente-unique Франция",cart:"https://www.vente-unique.com/cart",how:"Этот товар продаётся только на французском сайте, у него отдельная корзина. Кнопка в корзину: «Ajouter au panier»."},
+  mdm:{name:"Maisons du Monde",cart:"https://www.maisonsdumonde.com/ES/es/cart",how:"Кнопка в корзину: «Añadir a la cesta». Ещё можно купить в магазине Maisons du Monde в Андорре."}
+};
+// Данные: шорт-лист Галины 14–15.12. pid = номер товара (Ref.) на сайте.
+var GROUPS=[
+ {id:"bar",title:"Барные стулья к острову",hint:"Нужны к Новому году. Обычно берут одну модель. Цена указана за комплект.",items:[
+  {id:"polpona",shop:"vu",pid:559947,name:"POLPONA, бархат беж",pack:"за 2 стула",price:199.99,url:VU+"lote-de-2-taburetes-de-bar-de-terciopelo-y-metal-dorado-beige-polpona",img:VUC+"559/559947/large/0/67161411.webp",dl:"3–5 рабочих дней, успевает к Новому году",ok:1,note:"Сиденье 69,5 см"},
+  {id:"altinam",shop:"vu",pid:1201443,name:"ALTINAM, букле крем",pack:"за 2 стула",price:199.99,url:VU+"juego-de-2-taburetes-de-bar-de-tela-rizada-y-metal-dorado-crema-altinam-de-pascal-morabito",img:VUC+"1201/1201443/large/0/67118360.webp",dl:"Сейчас сайт пишет 2–3 недели, к Новому году впритык",ok:0,note:"Сиденье 78 см"},
+  {id:"rodeo",shop:"vu",pid:3546612,name:"RODEO, кремовая ткань",pack:"за 1 стул",price:159,url:VU+"silla-de-bar-de-diseno-color-crema-con-estructura-de-metal-dorado-rodeo",img:VUC+"3546/3546612/large/0/66237240.webp",dl:"К Новому году не успевает",ok:-1,note:"Сиденье 75 см"},
+  {id:"luana",shop:"mdm",name:"LUANA, бархат крем",pack:"за 2 стула",price:106.99,url:MDM+"2-taburetes-altos-aterciopelados-de-51-x-60-x-106-cm-crema-oro-luana-M25044134.htm",img:"https://medias.maisonsdumonde.com/images/ar_1:1,c_pad,f_auto,q_auto,w_1000/v1/mkp/M25044134_1/2-taburetes-altos-aterciopelados-de-51-x-60-x-106-cm-crema-oro.jpg",dl:"Доставка 19–22.12",ok:1,note:"Сиденье 76 см"},
+  {id:"ginette",shop:"mdm",name:"GINETTE, беж ткань",pack:"за 1 стул",price:119,url:MDM+"taburete-alto-de-tela-beige-y-acero-dorado-de-65-cm-ginette-249742.htm",img:"https://medias.maisonsdumonde.com/image/upload/ar_1:1,c_fill,f_auto,q_auto,w_1000/v1/img/taburete-alto-de-tela-beige-y-acero-dorado-de-65-cm-1000-12-11-249742_1.jpg",dl:"Онлайн 6 недель, проще в магазине в Андорре",ok:0,note:"Сиденье 65 см"}
+ ]},
+ {id:"mir",title:"Зеркало в коридор",hint:"LED-зеркало только если Иван выведет свет и выключатель.",items:[
+  {id:"ayori",shop:"vu",pid:4865765,name:"AYORI, светлая сосна, 60 × 165",price:109.99,url:VU+"ayori-espejo-organico-de-madera-de-pino-an-60-x-alt-165-cm-natural-claro-ayori",img:VUC+"4865/4865765/large/0/70664262.webp",dl:"10 рабочих дней",ok:1}
+ ]},
+ {id:"shoe",title:"Обувницы",hint:"Можно 2–3 разные в одном стиле. Стена под них до 160 см.",wall:160,items:[
+  {id:"s1",shop:"vu",pid:4575589,name:"Белая, 3 откидные секции, золотые ножки",w:80,price:109.41,url:VU+"zapatero-moderno-de-madera-con-3-puertas-abatibles-patas-de-metal-dorado-y-diseno-anticaidas-zapatero-grande-blanco-49-x-29-x-120-cm",img:VUC+"4575/4575589/large/0/65816172.webp",dl:"14 рабочих дней",ok:1,note:"Ширина: в названии 49 см, в характеристиках 80 см. Считаем 80"},
+  {id:"s2",shop:"vufr",pid:5208694,name:"Белая, рифлёный фасад, золотые ножки",w:110,price:160.20,url:"https://www.vente-unique.com/p/meuble-a-chaussures-110-x-24-x-120-cm-blanc-avec-facade-striee-et-pieds-dores-1-tiroir-2-abattants-et-1-porte-laterale",img:VUC+"5208/5208694/large/0/68579338.webp",ok:0,note:"110 × 24 × 120 см. Только на французском сайте"},
+  {id:"s5",shop:"vu",pid:5036970,name:"Белая, 2 откидные секции, открытый ящик внизу",w:80,price:115.99,url:VU+"zapatero-blanco-de-80x24x102-cm-con-2-puertas-abatibles",img:VUC+"5036/5036970/large/0/66730185.webp",ok:0,note:"80 × 24 × 102 см"},
+  {id:"s14",shop:"vu",pid:4625909,name:"Белая, 2 двери и 2 ящика, золотые ножки",w:140,price:208.99,url:VU+"mueble-para-zapatos-moderno-140x39x84-cm-2-puertas-y-2-cajones-estantes-ajustables-patas-doradas-blanco",img:VUC+"4625/4625909/large/0/55225927.webp",ok:0,note:"140 × 39 × 84 см, похожа на фото от 15.12"}
+ ]},
+ {id:"bed",title:"Кровать в спальню 180 × 200",hint:"Либо готовая SARANELI, либо основание FIRMEO плюс одно изголовье.",items:[
+  {id:"saraneli",shop:"vu",pid:4521230,name:"SARANELI, готовая кровать с подъёмом, беж",price:319.99,url:VU+"saraneli-canape-abatible-180-x-200-cm-tela-beige-saraneli",img:VUC+"4521/4521230/large/0/65874971.webp",ok:0,note:"Ширина 188 см, мягкое стёганое изголовье"},
+  {id:"firmeo",shop:"vu",pid:4582715,name:"FIRMEO, основание с подъёмом, беж",price:229.99,url:VU+"firmeo-somier-con-arcon-180-x-200-cm-en-tela-texturizada-beige-firmeo-de-ysmee",img:VUC+"4582/4582715/large/0/67983723.webp",ok:0,note:"Без изголовья, его выбрать ниже"},
+  {id:"rivadio",shop:"vu",pid:4839385,name:"Изголовье RIVADIO, вертикальные швы, беж",price:139.99,url:VU+"rivadio-cabecero-con-costura-vertical-180-cm-tela-beige-rivadio",img:VUC+"4839/4839385/large/0/67126513.webp",ok:0,note:"190 см, ставится на пол за основанием"},
+  {id:"damado",shop:"vu",pid:4019353,name:"Изголовье DAMADO, валики, беж",price:159.99,url:VU+"damado-cabecero-180-cm-tejido-texturizado-beige-damado-de-pascal-morabito",img:VUC+"4019/4019353/large/0/65537715.webp",ok:0,note:"190 см, ставится на пол за основанием"}
+ ]}
+];
+var BY={};GROUPS.forEach(function(g){g.items.forEach(function(i){i.g=g;BY[i.id]=i})});
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={tab:location.hash==="#cart"?"cart":"pick",q:ls("fin.q.v1",{}),done:ls("fin.done.v1",{}),sent:ls("fin.sent.v1",null)};
+function save(){lsSet("fin.q.v1",S.q);lsSet("fin.done.v1",S.done)}
+function eur(n){return n.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g," ")+" €"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function chosen(){var a=[];GROUPS.forEach(function(g){g.items.forEach(function(i){if(S.q[i.id]>0)a.push(i)})});return a}
+function total(a){return a.reduce(function(s,i){return s+i.price*S.q[i.id]},0)}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
+
+function pick(){
+  var h="";
+  GROUPS.forEach(function(g){
+    h+='<h2>'+esc(g.title)+'</h2><p class="hint">'+esc(g.hint)+'</p>';
+    if(g.wall){var w=g.items.reduce(function(s,i){return s+(S.q[i.id]||0)*i.w},0);
+      h+='<div class="meter'+(w>g.wall?' over':'')+'">Выбрано по ширине: <b>'+w+' см</b> из '+g.wall+(w>g.wall?'. Не помещается, уберите что-то':'')+'</div>'}
+    h+='<div class="list">';
+    g.items.forEach(function(i){var q=S.q[i.id]||0;
+      h+='<div class="it'+(q?' on':'')+'"><div class="ph"><img loading="lazy" src="'+esc(i.img)+'" alt=""></div><div>'+
+       '<div class="nm">'+esc(i.name)+'<span class="shop">'+esc(SHOPS[i.shop].name)+'</span></div>'+
+       (i.note?'<div class="note">'+esc(i.note)+'</div>':'')+
+       (i.dl?'<div class="dl'+(i.ok>0?' ok':i.ok<0?' bad':'')+'">'+esc(i.dl)+'</div>':'')+
+       '<div class="pr">'+eur(i.price)+(i.pack?' <small>'+esc(i.pack)+'</small>':'')+'</div>'+
+       '<div class="ctl"><button class="take" data-take="'+i.id+'" type="button">'+(q?'✓ Беру':'Беру')+'</button>'+
+       '<span class="qty"><button data-dec="'+i.id+'" type="button" aria-label="меньше">−</button><span>'+q+'</span><button data-inc="'+i.id+'" type="button" aria-label="больше">+</button></span>'+
+       '<a class="lnk" href="'+esc(i.url)+'" target="_blank" rel="noopener">на сайте</a></div>'+
+       '</div></div>'});
+    h+='</div>';
+  });
+  return h;
+}
+function cart(){
+  var a=chosen();
+  if(!a.length)return '<p class="empty">Пока ничего не выбрано. Отметьте «Беру» на вкладке «Выбор».</p>';
+  var h='<div class="box"><p><b>Как положить в корзину.</b> Сайты не дают другой странице класть товары в вашу корзину, поэтому по одному нажатию:</p><ol><li>«Открыть» откроет нужный товар (нужный размер и цвет уже выбраны).</li><li>На сайте нажмите «Añadir a la cesta».</li><li>Вернитесь сюда и поставьте галочку.</li></ol></div>';
+  Object.keys(SHOPS).forEach(function(sk){
+    var items=a.filter(function(i){return i.shop===sk});if(!items.length)return;
+    var sh=SHOPS[sk],d=items.filter(function(i){return S.done[i.id]}).length;
+    h+='<h2>'+esc(sh.name)+'</h2><p class="hint">'+esc(sh.how)+'</p><div class="box">';
+    items.forEach(function(i){var dn=!!S.done[i.id];
+      h+='<div class="row'+(dn?' done':'')+'"><img loading="lazy" src="'+esc(i.img)+'" alt=""><div class="t"><b>'+esc(i.name)+'</b>'+
+       S.q[i.id]+' × '+eur(i.price)+(i.pack?' ('+esc(i.pack)+')':'')+(S.q[i.id]>1?'<br>На сайте поставьте количество: '+S.q[i.id]:'')+'</div>'+
+       '<a class="go" href="'+esc(i.url)+'" target="_blank" rel="noopener" data-open="'+i.id+'">'+(dn?'Ещё раз':'Открыть')+'</a>'+
+       '<button class="chk" data-done="'+i.id+'" type="button" aria-label="Добавлено в корзину">✓</button></div>'});
+    h+='<div class="tot"><span>Итого, '+d+' из '+items.length+' в корзине</span><span>'+eur(total(items))+'</span></div></div>'+
+       '<p><a class="btn ghost" style="display:inline-block;text-decoration:none" href="'+sh.cart+'" target="_blank" rel="noopener">Открыть корзину '+esc(sh.name)+'</a></p>';
+  });
+  h+='<div class="box"><p><b>Отправить выбор Кате.</b> Список сохранится у нас, и мы проверим, всё ли сходится по размерам и срокам.</p>'+
+     '<p><button class="btn" id="send" type="button">Отправить выбор</button> <button class="btn ghost" id="wa" type="button">В WhatsApp</button></p>'+
+     (S.sent?'<p class="note">Последний раз отправлено: '+esc(S.sent)+'</p>':'')+'</div>';
+  return h;
+}
+function summary(){var a=chosen();return a.map(function(i){return "• "+i.name+" ("+SHOPS[i.shop].name+") × "+S.q[i.id]+" = "+eur(i.price*S.q[i.id])}).join("\n")+"\nИтого: "+eur(total(a))}
+function render(){
+  document.querySelectorAll(".tab").forEach(function(t){var on=t.dataset.tab===S.tab;t.setAttribute("aria-selected",on);
+    if(t.dataset.tab==="cart"){var n=chosen().length;t.innerHTML="Корзина"+(n?"<b>"+n+"</b>":"")}});
+  document.getElementById("view").innerHTML=S.tab==="pick"?pick():cart();
+  var a=chosen();document.getElementById("sum").innerHTML=a.length?"Выбрано: "+a.length+"<b>"+eur(total(a))+"</b>":"Ничего не выбрано";
+  var nx=document.getElementById("next");nx.textContent=S.tab==="pick"?"В корзину →":"← К выбору";nx.disabled=S.tab==="pick"&&!a.length;
+}
+function setQ(id,q){S.q[id]=Math.max(0,Math.min(9,q));if(!S.q[id]){delete S.q[id];delete S.done[id]}save();render()}
+function go(tab){S.tab=tab;history.replaceState(null,"",tab==="cart"?"#cart":location.pathname);render();window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var b=e.target.closest("button,a");if(!b)return;var d=b.dataset;
+  if(d.tab)return go(d.tab);
+  if(b.id==="next")return go(S.tab==="pick"?"cart":"pick");
+  if(d.take)return setQ(d.take,S.q[d.take]?0:1);
+  if(d.inc)return setQ(d.inc,(S.q[d.inc]||0)+1);
+  if(d.dec)return setQ(d.dec,(S.q[d.dec]||0)-1);
+  if(d.done){S.done[d.done]=!S.done[d.done];save();render();return}
+  if(b.id==="wa"){window.open("https://wa.me/?text="+encodeURIComponent("Мой финальный выбор:\n"+summary()),"_blank");return}
+  if(b.id==="send"){send(b);return}
+});
+function send(b){
+  var v={},x={},names={};
+  GROUPS.forEach(function(g){g.items.forEach(function(i){var id="final:"+i.id;
+    if(S.q[i.id]>0){v[id]="y";names[id]=i.name+" × "+S.q[i.id]+" ("+SHOPS[i.shop].name+(i.pid?", Ref. "+i.pid:"")+")"}else x[id]=1})});
+  b.disabled=true;b.textContent="Отправляю…";
+  fetch(API,{method:"POST",body:JSON.stringify({action:"save",data:{voters:{"final-galina":{name:"Галина · финал",v:v,x:x}},names:names}}),redirect:"follow"})
+   .then(function(r){return r.json()}).then(function(j){if(!j||j.error)throw 0;
+     S.sent=new Date().toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});lsSet("fin.sent.v1",S.sent);render();toast("Выбор отправлен")})
+   .catch(function(){b.disabled=false;b.textContent="Отправить выбор";toast("Не получилось отправить. Попробуйте ещё раз или нажмите «В WhatsApp»")});
+}
+render();
+})();
+</script>
+</body>
+</html>
