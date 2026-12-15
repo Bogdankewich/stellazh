@@ -8,6 +8,8 @@ function pd(path,ids){var slug=path.split("/").pop().replace(/^\d+-/,"").replace
 function opt(id,label,o){o=o||{};o.id=id;o.label=label;return o}
 function wp(id,path,ids,label,sub){var p=pd(path,ids);return opt(id,label,{img:p.img[0],url:p.url,sub:sub})}
 
+function arte(id,f){return "https://edge.arte-international.com/media/"+id+"/conversions/"+f+"_Packshot_Web_LR-medium-two-thirds.jpg"}
+
 var QUESTIONS=[
  {id:"q01-hall-ceiling",added:"2026-12-15",room:"Коридор",urgent:1,
   title:"Потолок в коридоре: бордо или белый?",
@@ -17,7 +19,7 @@ var QUESTIONS=[
    opt("burgundy","Бордо и на потолке",{sub:"Как хочет Галина, эффект «коробки»"}),
    opt("other","Другое (напишу в комментарии)")
   ],
-  img:[{src:PD+"280069-thickbox_default/papel-pintado-caselio-cocoon-uni-ccon107998126.jpg",cap:"Ориентир цвета бордо: Caselio Cocoon Uni, гранат"}],
+  img:[{src:"img/hall-render-1412.jpg",cap:"Твоя картинка от 14.12, которую Галина утвердила: торец в обоях, коридор бордо"},{src:PD+"280069-thickbox_default/papel-pintado-caselio-cocoon-uni-ccon107998126.jpg",cap:"Ориентир цвета бордо: Caselio Cocoon Uni, гранат"}],
   links:[{t:"Страница обоев: коридор",u:"https://bogdankewich.github.io/stellazh/oboi/#hall"}]},
 
  {id:"q02-older-wallpaper",added:"2026-12-15",room:"Детская старшей",urgent:1,
@@ -86,14 +88,56 @@ var QUESTIONS=[
 
  {id:"q08-older-leroy",added:"2026-12-15",room:"Детская старшей",
   title:"Кровать-банкетка и стеллажи Леруа для старшей: заказываем?",
-  text:"11.12 ты написала, что с кроватью Леруа всё будет ок. Осталось подтвердить состав для заказа Иваном: кровать-банкетка 140×200 (с выдвижным местом, выдвигать на 85 см), цвет бежевый, если он есть у этой модели, и стеллажи 59×29×180 с дверцами: 2 у старшей, 1 у младшей вдоль кровати?",
+  text:"11.12 ты написала, что с кроватью Леруа всё будет ок. Осталось подтвердить состав для заказа Иваном: кровать-банкетка 140×200 с выдвижным местом (выдвигать на 85 см) в бежевом бархате: Галина 10.12 нашла бежевую версию, Réf 79030840, 337,99 €, и стеллажи 59×29×180 с дверцами: 2 у старшей, 1 у младшей вдоль кровати?",
+  img:[{src:"img/leroy-bed-beige.jpg",cap:"Бежевая версия, скрин Галины 10.12"}],
   pick:[
    opt("yes","Да, как описано"),
    opt("changes","Да, но с изменениями (в комментарии)"),
    opt("no","Нет, ищем другое")
   ],
   links:[
-   {t:"Кровать-банкетка 140×200, Leroy Merlin",u:"https://www.leroymerlin.fr/produits/lit-banquette-angle-140-x-200-cm-avec-lit-gigogne-sommier-a-lattes-et-dossier-petales-en-velours-rose-79116779.html"},
+   {t:"Кровать-банкетка, розовая версия (бежевая — Réf 79030840)",u:"https://www.leroymerlin.fr/produits/lit-banquette-angle-140-x-200-cm-avec-lit-gigogne-sommier-a-lattes-et-dossier-petales-en-velours-rose-79116779.html"},
    {t:"Стеллаж 59×29×180 с дверцами, Leroy Merlin",u:"https://www.leroymerlin.fr/produits/bibliotheque-blanche-59-x-29-x-180-cm-avec-portes-systeme-anti-basculement-ideale-pour-salon-chambre-ou-cuisine-72334406.html"}
-  ]}
+  ]},
+ {id:"q09-arte-shade",added:"2026-12-15",room:"Гостиная",urgent:1,
+  title:"Обои гостиной Arte Montagna: подтверди оттенок и количество",
+  text:"Обои одни на зону стола, стену за роялем и торец коридора. Твой фаворит Pearl 63520A, Галина цвет доверяет тебе. Перед заказом в Испании нужно финально подтвердить оттенок и число рулонов (рулон 10,05 × 0,70 м = 7 м²).",
+  pick:[
+   opt("pearl","Pearl 63520A",{img:arte("bffe29b8-92a7-423c-9fbb-3739963210f6","Merino_Montagna_63520"),sub:"Основной вариант"}),
+   opt("alabaster","Alabaster 63521A",{img:arte("bf8a8acc-9448-4d28-8919-4f3d5c31ec0b","Merino_Montagna_63521")}),
+   opt("beige","Beige 63522A",{img:arte("82bf6af5-ea2d-43f1-95bc-3a75ef5de780","Merino_Montagna_63522")})
+  ],
+  links:[{t:"Arte Montagna 63520A",u:"https://www.arte-international.com/es/colecciones/textura-ignis/montagna-1/63520A"},{t:"Страница обоев: гостиная",u:"https://bogdankewich.github.io/stellazh/oboi/#living"}]},
+
+ {id:"q10-hall-rest",added:"2026-12-15",room:"Коридор",
+  title:"Коридор: что рядом с обувницей и нужен ли шкаф на «основе»",
+  text:"Галина выбрала одну обувницу s2 (110 × 24 × 120, белая, рифлёный фасад, золотые ножки), стена 160 см, остаётся около 50 см. 14.12 она ещё прислала белую обувницу с ящиками как «основу, сделать мне шкаф для обуви». И ты спрашивала, ставим ли туда пуф и вешалку. Что делаем?",
+  img:[{src:"https://cdn1.vente-unique.com/thumbnails/product/5208/5208694/large/0/68579338.webp",cap:"Выбранная обувница s2, 110 см",u:"https://www.vente-unique.com/p/meuble-a-chaussures-110-x-24-x-120-cm-blanc-avec-facade-striee-et-pieds-dores-1-tiroir-2-abattants-et-1-porte-laterale"},{src:"img/shoe-base-1412.jpg",cap:"«Основа для шкафа», скрин Галины 14.12"}],
+  pick:[
+   opt("pouf","s2 + пуф/банкетка в остаток"),
+   opt("hanger","s2 + вешалка"),
+   opt("both","s2 + пуф и вешалка"),
+   opt("cabinet","Делаем шкаф на «основе» (подробно в комментарии)")
+  ]},
+
+ {id:"q11-older-rug",added:"2026-12-15",room:"Детская старшей",
+  title:"Розовый коврик у старшей: меняем на бежевый?",
+  text:"Розовый коврик уже заказан (tapis.fr, Calissa). Решили, что у старшей бежевая кровать и розовые обои, Галина готова поменять коврик на бежевый. Меняем?",
+  pick:[
+   opt("keep","Оставляем розовый"),
+   opt("beige","Меняем на бежевый"),
+   opt("none","Без коврика")
+  ],
+  links:[{t:"Коврик Calissa, tapis.fr",u:"https://www.tapis.fr/tapis-calissa-85435"}]},
+
+ {id:"q12-kassi-shelf",added:"2026-12-15",room:"Детская старшей",
+  title:"Полка Kassi над столом старшей: вернуть в заказ?",
+  text:"Галина убрала её из корзины Vente-unique («полочки удалила пока»), но готова вернуть, если тебе нравится. Заказ она собирает сейчас, ответ нужен быстро.",
+  pick:[
+   opt("yes","Вернуть"),
+   opt("no","Не нужна"),
+   opt("other","Другая полка (ссылка в комментарии)")
+  ],
+  img:[{src:"https://cdn1.vente-unique.com/thumbnails/product/5184/5184386/medium/0/71227057.jpg",cap:"KASSI, 119 см, белая"}],
+  links:[{t:"Полка KASSI, 3 уровня, 119 см, белая, 35,99 €",u:"https://www.vente-unique.com/p/etagere-a-trois-niveaux-119-cm-blanc-kassi"}]}
 ];
