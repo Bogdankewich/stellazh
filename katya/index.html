@@ -15,7 +15,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
-.top nav{max-width:760px;margin:0 auto;padding:0 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav{max-width:1160px;margin:0 auto;padding:0 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .top nav::-webkit-scrollbar{display:none}
 .top button{flex:none;font:500 13px "Instrument Sans",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);cursor:pointer}
 .top button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -59,17 +59,42 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:1
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 .zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.layout{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding:0 14px}
+.layout .wrap{max-width:760px;margin:0;padding:0 0 60px}
+aside{position:sticky;top:58px;align-self:start;max-height:calc(100vh - 70px);overflow-y:auto;padding:20px 0 30px;scrollbar-width:thin}
+aside h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+aside h4:first-child{margin-top:4px}
+aside a{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.3;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:10px}
+aside a:hover{background:var(--card)}
+aside a.cur{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+aside a.d{color:var(--muted)}
+aside i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:var(--line);border:1.5px solid var(--muted)}
+aside i.u{background:var(--rust);border-color:var(--rust)}aside i.a{background:#3E6B4A;border-color:#3E6B4A}aside i.ok{background:var(--olive);border-color:var(--olive)}
+.legend{font-size:12px;color:var(--muted);margin-top:18px;display:grid;gap:4px}
+.legend span{display:flex;gap:6px;align-items:center}
+.tog{display:none}
+.q.flash{animation:fl 1.4s ease}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:900px){
+ .layout{display:block}
+ aside{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(86vw,330px);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top)) 14px 30px;transform:translateX(-105%);transition:transform .25s ease}
+ aside.on{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+ .tog{display:inline-block}
+}
 .foot{font-size:13px;color:var(--muted);margin-top:30px}
 </style>
 </head>
 <body>
 <header class="top"><nav id="nav"></nav></header>
+<div class="layout">
+<aside id="side"></aside>
 <main class="wrap">
  <h1>Открытые вопросы</h1>
  <p class="lead">Квартира Галины. Выбери вариант и нажми «Отправить», либо просто напиши комментарий. Если вопрос закрыт, нажми «Решено». Ответы сразу сохраняются, новые вопросы появляются здесь же.</p>
  <div id="list"></div>
  <p class="foot" id="foot"></p>
 </main>
+</div>
 <div class="zoom" id="zoom"><img alt=""></div>
 <script src="questions.js?v=2"></script>
 <script>
@@ -91,7 +116,7 @@ function nav(){
  var c={open:0,answered:0,done:0};
  QUESTIONS.forEach(function(q){c[bucket(q,state(q))]++});
  var L=[["open","Ждут ответа"],["answered","Есть ответ"],["done","Решено"]];
- document.getElementById("nav").innerHTML=L.map(function(l){return'<button data-f="'+l[0]+'" class="'+(FILTER===l[0]?"on":"")+'">'+l[1]+"<b>"+c[l[0]]+"</b></button>"}).join("");
+ document.getElementById("nav").innerHTML='<button class="tog" data-tog="1">☰ Список</button>'+L.map(function(l){return'<button data-f="'+l[0]+'" class="'+(FILTER===l[0]?"on":"")+'">'+l[1]+"<b>"+c[l[0]]+"</b></button>"}).join("");
 }
 function card(q){
  var s=state(q),h="",isNew=!SEEN[q.id];
@@ -124,7 +149,28 @@ function card(q){
  if(items.length)h+='<div class="log">'+items.map(function(i){return'<div class="'+(i.me?"me":"")+'">'+i.h+"</div>"}).join("")+"</div>";
  return h+"</article>";
 }
+var ROOMS=["Гостиная","Коридор","Детская старшей","Детская младшей","Мастер-спальня","Свет","Мебель"];
+function sideList(){
+ var g={},order=ROOMS.slice();
+ QUESTIONS.forEach(function(q){var r=q.room||"Другое";if(order.indexOf(r)<0)order.push(r);(g[r]=g[r]||[]).push(q)});
+ var h="";
+ order.forEach(function(r){if(!g[r])return;h+="<h4>"+esc(r)+"</h4>";
+  g[r].forEach(function(q){var s=state(q),b=bucket(q,s),c=b==="done"?"ok":b==="answered"?"a":q.urgent?"u":"";
+   h+='<a href="#'+esc(q.id)+'" data-go="'+esc(q.id)+'" class="'+(b==="done"?"d":"")+'"><i class="'+c+'"></i><span>'+esc(q.title)+"</span></a>"})});
+ h+='<div class="legend"><span><i class="u"></i>срочно</span><span><i></i>ждёт ответа</span><span><i class="a"></i>есть ответ</span><span><i class="ok"></i>решено</span></div>';
+ document.getElementById("side").innerHTML=h;
+}
+function go(id){
+ var q=QUESTIONS.filter(function(x){return x.id===id})[0];if(!q)return;
+ var b=bucket(q,state(q));if(b!==FILTER){FILTER=b;render()}
+ document.getElementById("side").classList.remove("on");
+ var el=document.getElementById(id);if(!el)return;
+ el.scrollIntoView({behavior:"smooth",block:"start"});
+ el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+ document.querySelectorAll("aside a").forEach(function(a){a.classList.toggle("cur",a.dataset.go===id)});
+}
 function render(){
+ sideList();
  nav();
  var qs=QUESTIONS.filter(function(q){return bucket(q,state(q))===FILTER});
  if(FILTER==="open")qs.sort(function(a,b){return(b.urgent||0)-(a.urgent||0)});
@@ -153,7 +199,9 @@ function send(id,act){
  }).catch(function(e){m.textContent="Не отправилось: "+e.message+". Попробуй ещё раз.";btns.forEach(function(b){b.disabled=false})});
 }
 document.addEventListener("click",function(e){
- var t=e.target.closest("button,[data-z]");if(!t)return;
+ var t=e.target.closest("button,[data-z],[data-go]");if(!t)return;
+ if(t.dataset.go){e.preventDefault();go(t.dataset.go);return}
+ if(t.dataset.tog){document.getElementById("side").classList.toggle("on");return}
  if(t.dataset.f){FILTER=t.dataset.f;history.replaceState(null,"",FILTER==="open"?location.pathname:"#"+FILTER);render();window.scrollTo(0,0);return}
  if(t.dataset.z){var z=document.getElementById("zoom");z.querySelector("img").src=t.dataset.z;z.classList.add("on");return}
  if(t.dataset.o!=null&&!e.target.closest("a")){var id=t.dataset.q;SEL[id]=SEL[id]===t.dataset.o?"":t.dataset.o;
@@ -162,8 +210,9 @@ document.addEventListener("click",function(e){
  if(t.dataset.done)send(t.dataset.done,"done");
  if(t.dataset.reopen)send(t.dataset.reopen,"reopen");
 });
+document.addEventListener("click",function(e){var sd=document.getElementById("side");if(sd.classList.contains("on")&&!e.target.closest("aside,.tog"))sd.classList.remove("on")});
 document.getElementById("zoom").onclick=function(){this.classList.remove("on")};
-render();load().then(function(){render();setTimeout(markSeen,4000)});
+render();load().then(function(){render();var h=location.hash.slice(1);if(h&&h.charAt(0)==="q")go(h);setTimeout(markSeen,4000)});
 })();
 </script>
 </body>
