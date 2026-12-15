@@ -62,7 +62,7 @@ h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
 <div class="zoom" id="zoom"><img alt=""></div>
 <script>
 (function(){
-// Обои по комнатам. Источник: переписка с Катей и голосовые Галины 10–15.12.2026. Цены сверены 15.12.
+// Обои по комнатам. Цены сверены 15.12.2026.
 var PD="https://www.papelesdecorativos.com/";
 function pd(path,ids){var slug=path.split("/").pop().replace(/^\d+-/,"").replace(/\.html$/,"");return{url:PD+path,img:ids.map(function(i){return PD+i+"-thickbox_default/"+slug+".jpg"})}}
 var ARTE="https://edge.arte-international.com/media/";
@@ -70,70 +70,69 @@ function arte(id,f){return ARTE+id+"/conversions/"+f+"_Packshot_Web_LR-medium-tw
 function x(o,p){for(var k in p)o[k]=p[k];return o}
 
 var ROOMS=[
- {id:"living",short:"Гостиная и столовая",dot:"#C9B9A0",title:"Гостиная, столовая и стена за роялем",st:"Выбрано, цвет за Катей",stc:"",
-  brief:["Везде одни и те же обои: зона стола, стена за роялем и торец коридора.","Фаворит Кати: Arte Textura Ignis Montagna, цвет Pearl 63520A. Галине нравятся все варианты, цвет она доверяет Кате.","Заказываем в Испании, так быстрее.","За роялем стеллажа не будет: обои, подсветка, полочки или ряд семейных фото."],
-  groups:[{t:"Варианты, которые прислала Катя",items:[
+ {id:"living",short:"Гостиная и столовая",dot:"#C9B9A0",title:"Гостиная, столовая и стена за роялем",st:"Выбрано",stc:"",
+  brief:["Одни обои на зону стола, стену за роялем и торец коридора.","Основной вариант: Arte Textura Ignis Montagna, оттенок Pearl 63520A. Оттенок окончательно подтверждаем при заказе.","Заказ в Испании, так быстрее доставка.","Стена за роялем: обои, подсветка, полки или семейные фото, без стеллажа."],
+  groups:[{t:"Варианты",items:[
    {name:"Montagna, Pearl 63520A",mk:"Arte · коллекция Textura Ignis",img:[arte("bffe29b8-92a7-423c-9fbb-3739963210f6","Merino_Montagna_63520")],url:"https://www.arte-international.com/es/colecciones/textura-ignis/montagna-1/63520A",
-    price:"≈169 € за рулон",pn:"у онлайн-дилеров, цену уточнить у продавца",ft:"Рулон 10,05 × 0,70 м = 7 м² · без подгонки рисунка · фактура как у шерсти букле",tags:[["k","★ Фаворит Кати"],["g","Галине нравится"]],rec:1,
-    why:"Мягкая фактура, как у букле. Этот вариант уже приняли в работу.",
+    price:"≈169 € за рулон",pn:"у онлайн-дилеров, цену уточнить у продавца",ft:"Рулон 10,05 × 0,70 м = 7 м² · без подгонки рисунка · фактура как у шерсти букле",rec:1,
+    why:"Основной вариант: мягкая фактура, как у букле.",
     colors:[["Pearl 63520A","bffe29b8-92a7-423c-9fbb-3739963210f6","Merino_Montagna_63520",1],["Alabaster 63521A","bf8a8acc-9448-4d28-8919-4f3d5c31ec0b","Merino_Montagna_63521"],["Beige 63522A","82bf6af5-ea2d-43f1-95bc-3a75ef5de780","Merino_Montagna_63522"]]},
    {name:"Ovillo, Plaster 63540",mk:"Arte · коллекция Merino",img:[arte("d4f2082e-7a65-4214-bafe-1088aa0df721","Merino_Ovillo_63540")],url:"https://www.arte-international.com/es/colecciones/merino/ovillo/63540",
-    price:"≈169 € за рулон",pn:"у онлайн-дилеров",ft:"Рулон 10,05 × 0,70 м = 7 м² · тонкая фактура вязаной шерсти",tags:[["g","Галине нравится"]]},
+    price:"≈169 € за рулон",pn:"у онлайн-дилеров",ft:"Рулон 10,05 × 0,70 м = 7 м² · тонкая фактура вязаной шерсти"},
    {name:"Linen Uni, беж",mk:"Caselio · Leroy Merlin ES",sw:"#D8CBB6",url:"https://www.leroymerlin.es/productos/papel-pintado-vinilo-liso-beige-linen-uni-caselio-de-53cm-x-10-05m-limpieza-con-pano-humedo-metodo-de-pegado-aplicacion-cola-en-pared-75239591.html",
-    price:"цена на сайте",pn:"",ft:"Рулон 10,05 × 0,53 м · однотонный, фактура льна · моется влажной тряпкой",tags:[["g","Галине нравится"]]},
+    price:"28,29 €",pn:"за рулон",ft:"Рулон 10,05 × 0,53 м · однотонный, фактура льна · моется влажной тряпкой"},
    {name:"Kira, беж",mk:"Inspire · Leroy Merlin ES",sw:"#CFC1A9",url:"https://www.leroymerlin.es/productos/papel-pintado-vinilo-naturaleza-beige-kira-inspire-de-53cm-x-10-05m-lavable-apto-para-cocinas-banos-metodo-de-pegado-aplicacion-cola-en-pared-87084316.html",
-    price:"цена на сайте",pn:"",ft:"Рулон 10,05 × 0,53 м · моющиеся, подходят и для кухни",tags:[["g","Галине нравится"]]}
+    price:"25,29 €",pn:"за рулон",ft:"Рулон 10,05 × 0,53 м · моющиеся, подходят и для кухни"}
   ]}]},
  {id:"hall",short:"Коридор",dot:"#6E2A33",title:"Коридор",st:"Почти решено",stc:"open",
-  brief:["На торце обои, как в гостиной (Montagna).","Сам коридор в бордо: Галина за («без него скучно»).","<span class='q'>Не решено:</span> потолок. Галина хочет бордовый, Катя предлагала оставить белый."],
-  groups:[{t:"Ориентир по цвету бордо",items:[
-   x(pd("cocoon/94336-papel-pintado-caselio-cocoon-uni-ccon107998126.html",[280069,280070]),{name:"Cocoon Uni, гранат",mk:"Caselio · CCON 10799 81 26",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура трикотажа · отправка 7 раб. дней",tags:[["k","Катя: хороший цвет в коридор"]]})
+  brief:["Торец: обои, как в гостиной (Montagna).","Стены коридора: бордо.","<span class='q'>Нужно решить:</span> цвет потолка, бордо или белый."],
+  groups:[{t:"Ориентир по цвету бордо для коридора",items:[
+   x(pd("cocoon/94336-papel-pintado-caselio-cocoon-uni-ccon107998126.html",[280069,280070]),{name:"Cocoon Uni, гранат",mk:"Caselio · CCON 10799 81 26",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура трикотажа · отправка 7 раб. дней"})
   ]}]},
- {id:"older",short:"Детская старшей",dot:"#E2C9B8",title:"Детская старшей",st:"Срочно, до Нового года",stc:"urgent",
-  brief:["Обои на двух стенах в углу у изголовья кровати.","Нейтральные: однотонные, с размытым рисунком, бежевые или бежевые с розовым. Ничего чёткого.","Розового в комнате уже много (кровать, коврик), поэтому беж надёжнее.","Галине нравятся все однотонные. Ждёт наше предложение, чтобы Иван успел поклеить до НГ."],
-  groups:[{t:"Однотонные, которые прислала Катя (подходят обеим детским)",items:"PLAIN"}]},
+ {id:"older",short:"Детская старшей",dot:"#E2C9B8",title:"Детская старшей",st:"Нужно решить до Нового года",stc:"urgent",
+  brief:["Обои на двух стенах в углу у изголовья кровати.","Нейтральные: однотонные или с мягкой фактурой, бежевые или бежевые с розовым.","Чтобы успеть поклеить до Нового года, подходят варианты с отправкой за 4–7 рабочих дней."],
+  groups:[{t:"Однотонные (подходят для обеих детских)",items:"PLAIN"}]},
  {id:"younger",short:"Детская младшей",dot:"#E9B8C0",title:"Детская младшей",st:"Нужно выбрать",stc:"open",
-  brief:["Галине нравятся все однотонные (они в разделе выше).","Из цветных она отметила Casadeco Once Upon a Time (розовые ромбы) и Decoas Alice (гуси).","Окончательного выбора нет."],
+  brief:["Подходят все однотонные из раздела выше.","Ниже варианты с рисунком."],
   groups:[{t:"С рисунком",items:[
-   x(pd("papel-pintado-infantil-y-bebes/94427-papel-pintado-infantil-casadeco-once-upon-a-time-3-carnival-day-outt202944286.html",[280417,280418]),{name:"Once Upon a Time, ромбы",mk:"Casadeco · OUTT 20294 42 86",price:"44,62 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый с белым · подгонка 13 см · 7 раб. дней",tags:[["g","Галине нравится"],["ny","7 раб. дней"]]}),
-   x(pd("papel-pintado-infantil-y-bebes/94672-papel-pintado-infantil-decoas-alice-goose-garden-027-ali.html",[281431,281432]),{name:"Alice, гуси",mk:"Decoas · 027-ALI",price:"51,91 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый фон, гуси и цветы · подгонка 53 см · 9 раб. дней",tags:[["g","Галине нравится"],["ny","9 раб. дней"]]}),
-   x(pd("papel-pintado-infantil-y-bebes/93977-papel-pintado-infantil-as-creation-kids-studio-79263-1.html",[278859,278860]),{name:"Kids Studio 79263-1",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, белый с серым · 9 раб. дней",tags:[]}),
-   x(pd("papel-pintado-infantil-y-bebes/93976-papel-pintado-infantil-as-creation-kids-studio-79263-2.html",[278855,278856]),{name:"Kids Studio 79263-2",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, серый с белым · 9 раб. дней",tags:[]}),
-   x(pd("papel-pintado-infantil-y-bebes/94186-papel-pintado-coordonne-bb-kids-blouse-peach-d00337n.html",[279575,279574]),{name:"BB Kids Blouse, персик",mk:"Coordonné · D00337_N",price:"83,63 €",pn:"за рулон",ft:"Рулон 10 × 0,50 м · полоски · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]})
+   x(pd("papel-pintado-infantil-y-bebes/94427-papel-pintado-infantil-casadeco-once-upon-a-time-3-carnival-day-outt202944286.html",[280417,280418]),{name:"Once Upon a Time, ромбы",mk:"Casadeco · OUTT 20294 42 86",price:"44,62 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый с белым · подгонка 13 см · 7 раб. дней"}),
+   x(pd("papel-pintado-infantil-y-bebes/94672-papel-pintado-infantil-decoas-alice-goose-garden-027-ali.html",[281431,281432]),{name:"Alice, гуси",mk:"Decoas · 027-ALI",price:"51,91 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый фон, гуси и цветы · подгонка 53 см · 9 раб. дней"}),
+   x(pd("papel-pintado-infantil-y-bebes/93977-papel-pintado-infantil-as-creation-kids-studio-79263-1.html",[278859,278860]),{name:"Kids Studio 79263-1",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, белый с серым · 9 раб. дней"}),
+   x(pd("papel-pintado-infantil-y-bebes/93976-papel-pintado-infantil-as-creation-kids-studio-79263-2.html",[278855,278856]),{name:"Kids Studio 79263-2",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, серый с белым · 9 раб. дней"}),
+   x(pd("papel-pintado-infantil-y-bebes/94186-papel-pintado-coordonne-bb-kids-blouse-peach-d00337n.html",[279575,279574]),{name:"BB Kids Blouse, персик",mk:"Coordonné · D00337_N",price:"83,63 €",pn:"за рулон",ft:"Рулон 10 × 0,50 м · полоски · около 15 раб. дней"})
   ]}]},
  {id:"master",short:"Мастер-спальня",dot:"#B9A587",title:"Мастер-спальня",st:"Не выбрано",stc:"open",
-  brief:["Катя предлагает обои с более выраженной фактурой. На тёмно-бежевом фоне хорошо встанет светлая кровать.","Altagamma Woven Галине кажется серым, бесцветным и дорогим. Нужно около 3 рулонов (Катя, навскидку).","Галина думает отказаться от персикового в спальне, чтобы комнаты не вышли одинаковыми."],
-  groups:[{t:"Варианты, которые прислала Катя",items:[
-   x(pd("altagamma-woven/82907-papel-pintado-sirpi-altagamma-woven-26140.html",[244892,244893]),{name:"Altagamma Woven 26140",mk:"Sirpi",price:"95,59 €",pn:"за рулон · 3 рулона ≈ 287 €",ft:"Рулон 10 × 0,52 м · тёмный беж с золотистым · фактура ткани · около 15 раб. дней",tags:[["late","Галине: «бесцветно»"]]}),
-   x(pd("papel-pintado-vinilico-liso-con-textura/78950-papel-pintado-cristiana-masi-pictura-pigmentum-39076.html",[233100]),{name:"Pictura Pigmentum 39076",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · зелёный, фактура краски · около 15 раб. дней",tags:[]}),
-   x(pd("le-lin-3/76235-papel-pintado-para-casamance-le-lin-3-f73818854.html",[224608]),{name:"Le Lin 3, F7381 88 54",mk:"Casamance",price:"107,67 €",pn:"за рулон",ft:"Рулон 10 × 0,70 м · коричневый, рельеф льна · 7 раб. дней",tags:[]})
+  brief:["Обои с выраженной фактурой. На тёмно-бежевом фоне хорошо смотрится светлая кровать.","Ориентировочно 3 рулона, точнее посчитаем по размерам стен."],
+  groups:[{t:"Варианты",items:[
+   x(pd("altagamma-woven/82907-papel-pintado-sirpi-altagamma-woven-26140.html",[244892,244893]),{name:"Altagamma Woven 26140",mk:"Sirpi",price:"95,59 €",pn:"за рулон · 3 рулона ≈ 287 €",ft:"Рулон 10 × 0,52 м · тёмный беж с золотистым · фактура ткани · около 15 раб. дней"}),
+   x(pd("papel-pintado-vinilico-liso-con-textura/78950-papel-pintado-cristiana-masi-pictura-pigmentum-39076.html",[233100]),{name:"Pictura Pigmentum 39076",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · зелёный, фактура краски · около 15 раб. дней"}),
+   x(pd("le-lin-3/76235-papel-pintado-para-casamance-le-lin-3-f73818854.html",[224608]),{name:"Le Lin 3, F7381 88 54",mk:"Casamance",price:"107,67 €",pn:"за рулон",ft:"Рулон 10 × 0,70 м · коричневый, рельеф льна · 7 раб. дней"})
   ]}]}
 ];
 var PLAIN=[
- x(pd("natte/35153-papel-pintado-caselio-natte-uni-nae101561358.html",[100640]),{name:"Natté Uni, беж",mk:"Caselio · NAE 10156 13 58",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура плетения, лёгкий рельеф · 7 раб. дней",tags:[["k","★ Рекомендую старшей"],["ny","7 раб. дней"]],rec:1,
-  why:"Тёплый беж с мягкой фактурой: спокойно рядом с розовым, приезжает быстрее всех, без подгонки рисунка."}),
- x(pd("papel-pintado-vinilico-liso-con-textura/81171-papel-pintado-caselio-linen-edition-2-metallise-lni103231023.html",[240461,240462]),{name:"Linen Edition 2, беж с золотом",mk:"Caselio · LNI 10323 10 23",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · лён с металлизированным отблеском · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
- x(pd("natte/35120-papel-pintado-caselio-natte-uni-metallise-nae101574022.html",[100588,100589]),{name:"Natté Métallisé, розовый с золотом",mk:"Caselio · NAE 10157 40 22",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · плетение с золотым отблеском · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
- x(pd("papel-pintado-vinilico-liso-con-textura/85307-papel-pintado-saint-honore-trendy-touch-1610-6817.html",[251047,251048]),{name:"Trendy Touch 1610-6817",mk:"Saint Honoré",price:"38,72 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, лёгкий рельеф · около 4 раб. дней",tags:[["ny","≈4 раб. дня"]]}),
- x(pd("linen-2/62761-papel-pintado-caselio-linen-2-uni-linn68524407.html",[180867,180866]),{name:"Linen 2 Uni, розовый 4407",mk:"Caselio · LINN 6852 44 07",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
- x(pd("linen-2/62762-papel-pintado-caselio-linen-2-uni-linn68524622.html",[180868]),{name:"Linen 2 Uni, розовый 4622",mk:"Caselio · LINN 6852 46 22",price:"цена на сайте",pn:"",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
- x(pd("misaki/26793-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-020.html",[75535]),{name:"Misaki Omaki, розово-бежевый",mk:"JAB Anstoetz · 4-4092-020",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]}),
- x(pd("misaki/26794-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-072.html",[75537]),{name:"Misaki Omaki, розовый",mk:"JAB Anstoetz · 4-4092-072",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]}),
- x(pd("papel-pintado-vinilico-liso-con-textura/78943-papel-pintado-cristiana-masi-pictura-pigmentum-39064.html",[233082]),{name:"Pictura Pigmentum 39064",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, фактура краски · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]})
+ x(pd("natte/35153-papel-pintado-caselio-natte-uni-nae101561358.html",[100640]),{name:"Natté Uni, беж",mk:"Caselio · NAE 10156 13 58",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура плетения, лёгкий рельеф · 7 раб. дней",rec:1,
+  why:"Рекомендуем для старшей: тёплый беж с мягкой фактурой, спокойно сочетается с розовым, без подгонки рисунка, успевает к Новому году."}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/81171-papel-pintado-caselio-linen-edition-2-metallise-lni103231023.html",[240461,240462]),{name:"Linen Edition 2, беж с золотом",mk:"Caselio · LNI 10323 10 23",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · лён с металлизированным отблеском · 7 раб. дней"}),
+ x(pd("natte/35120-papel-pintado-caselio-natte-uni-metallise-nae101574022.html",[100588,100589]),{name:"Natté Métallisé, розовый с золотом",mk:"Caselio · NAE 10157 40 22",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · плетение с золотым отблеском · 7 раб. дней"}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/85307-papel-pintado-saint-honore-trendy-touch-1610-6817.html",[251047,251048]),{name:"Trendy Touch 1610-6817",mk:"Saint Honoré",price:"38,72 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, лёгкий рельеф · около 4 раб. дней"}),
+ x(pd("linen-2/62761-papel-pintado-caselio-linen-2-uni-linn68524407.html",[180867,180866]),{name:"Linen 2 Uni, розовый 4407",mk:"Caselio · LINN 6852 44 07",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней"}),
+ x(pd("linen-2/62762-papel-pintado-caselio-linen-2-uni-linn68524622.html",[180868]),{name:"Linen 2 Uni, розовый 4622",mk:"Caselio · LINN 6852 46 22",price:"цена на сайте",pn:"",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней"}),
+ x(pd("misaki/26793-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-020.html",[75535]),{name:"Misaki Omaki, розово-бежевый",mk:"JAB Anstoetz · 4-4092-020",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней"}),
+ x(pd("misaki/26794-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-072.html",[75537]),{name:"Misaki Omaki, розовый",mk:"JAB Anstoetz · 4-4092-072",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней"}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/78943-papel-pintado-cristiana-masi-pictura-pigmentum-39064.html",[233082]),{name:"Pictura Pigmentum 39064",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, фактура краски · около 15 раб. дней"})
 ];
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function card(o){
   var ph=o.img?o.img.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(o.name)+'" loading="lazy" data-zoom>'}).join(""):'<div class="sw" style="background:'+o.sw+'">фото на сайте Leroy Merlin</div>';
-  var tags=(o.tags||[]).map(function(t){return '<span class="tag '+t[0]+'">'+esc(t[1])+'</span>'}).join("");
   var colors=o.colors?'<div class="colors">'+o.colors.map(function(c){return '<figure class="'+(c[3]?'on':'')+'"><img src="'+ARTE+c[1]+'/conversions/'+c[2]+'_Packshot_Web_LR-thumb-square.jpg" data-full="'+arte(c[1],c[2])+'" alt="" data-zoom>'+esc(c[0])+'</figure>'}).join("")+'</div>':'';
-  return '<div class="card'+(o.rec?' rec':'')+'"><div class="ph">'+ph+'<div class="tags">'+tags+'</div></div><div class="bd">'+
+  return '<div class="card'+(o.rec?' rec':'')+'"><div class="ph">'+ph+'</div><div class="bd">'+
     '<div class="nm">'+esc(o.name)+'</div><div class="mk">'+esc(o.mk)+'</div>'+
     '<div class="pr">'+esc(o.price)+(o.pn?' <small>'+esc(o.pn)+'</small>':'')+'</div><div class="ft">'+esc(o.ft)+'</div>'+
     (o.why?'<div class="why">'+esc(o.why)+'</div>':'')+colors+
     '<a href="'+esc(o.url)+'" target="_blank" rel="noopener">Открыть на сайте →</a></div></div>';
 }
-var h='<h1>Обои по комнатам</h1><p class="lead">Всё, что Катя прислала по обоям, и что о них сказала Галина. По каждой комнате видно, что решено и что осталось выбрать.</p>'+
+var h='<h1>Обои по комнатам</h1><p class="lead">Подборка обоев по комнатам: что уже выбрано и что осталось решить.</p>'+
   '<p class="upd">Обновлено 15.12.2026. Цены за рулон с сайтов магазинов, сроки отправки в рабочих днях.</p>';
 ROOMS.forEach(function(r){
   h+='<section id="'+r.id+'"><h2>'+esc(r.title)+'<span class="st '+r.stc+'">'+esc(r.st)+'</span></h2><div class="brief"><ul>'+r.brief.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul></div>';
