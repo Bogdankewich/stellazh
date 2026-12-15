@@ -111,6 +111,8 @@ function doPost(e) {
     else if (req.action === 'check') result = checkPassword(d.pw);
     else if (req.action === 'all') result = getAll(d.pw);
     else if (req.action === 'mine') result = getMine(d.keys);
+    else if (req.action === 'qadd') result = qAdd(d);
+    else if (req.action === 'qlist') result = qList();
     else throw new Error('unknown action');
     out = {result: result};
   } catch (err) {
@@ -126,4 +128,40 @@ function fillCategories() {
   var r = sh.getRange(2, 1, last - 1, COLS), v = r.getValues();
   v.forEach(function (x) { if (!x[6] && x[3] !== '') x[6] = category_(x[3]); });
   r.setValues(v);
+}
+
+// Вопросы для Кати (страница /katya/). Лист «Вопросы Кате»: каждая запись — отдельная строка
+// (ответ, комментарий или отметка «Решено»), ничего не перезаписывается.
+var QSHEET = 'Вопросы Кате';
+var QCOLS = ['Время', 'ID вопроса', 'Вопрос', 'Действие', 'Выбор', 'Комментарий', 'Кто'];
+function qSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(QSHEET);
+  if (!sh) { sh = ss.insertSheet(QSHEET); sh.appendRow(QCOLS); sh.setFrozenRows(1); }
+  return sh;
+}
+var QACT = {answer: 'Ответ', done: 'Решено', reopen: 'Открыть снова', comment: 'Комментарий'};
+function qAdd(d) {
+  d = d || {};
+  var act = QACT[d.act] ? d.act : 'comment';
+  var id = String(d.id || '').slice(0, 40);
+  if (!id) throw new Error('no id');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var now = Utilities.formatDate(new Date(), 'Europe/Andorra', 'yyyy-MM-dd HH:mm');
+    qSheet_().appendRow([now, id, String(d.q || '').slice(0, 200), QACT[act],
+      String(d.choice || '').slice(0, 200), String(d.comment || '').slice(0, 3000), String(d.who || 'Катя').slice(0, 40)]);
+    return 'ok';
+  } finally {
+    lock.releaseLock();
+  }
+}
+function qList() {
+  var sh = qSheet_(), last = sh.getLastRow();
+  var rows = last > 1 ? sh.getRange(2, 1, last - 1, QCOLS.length).getDisplayValues() : [];
+  var code = {}; Object.keys(QACT).forEach(function (k) { code[QACT[k]] = k; });
+  return rows.map(function (r) {
+    return {t: r[0], id: r[1], act: code[r[3]] || 'comment', choice: r[4], comment: r[5], who: r[6]};
+  });
 }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Открытые вопросы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE6DC;--card:#F5F0E8;--ink:#2A2825;--muted:#746C60;--accent:#8A6C43;--olive:#5E6040;--rust:#B5482C;--line:#D8CFC0;--on:#F5F0E8;--field:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1E1D1B;--card:#282825;--ink:#EDE7DB;--muted:#A89F90;--accent:#C2A272;--olive:#A3A67A;--rust:#D9795C;--line:#3A3835;--on:#1E1D1B;--field:#1E1D1B}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.top nav{max-width:760px;margin:0 auto;padding:0 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top button{flex:none;font:500 13px "Instrument Sans",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);cursor:pointer}
+.top button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top button b{font-weight:600;margin-left:4px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;line-height:1.05;margin:24px 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 18px;overflow:hidden;scroll-margin-top:60px}
+.q.urgent{border-color:var(--rust)}
+.qh{padding:14px 16px 4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.pill{font-weight:600;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink)}
+.pill.u{background:var(--rust);color:var(--on)}.pill.new{background:var(--accent);color:var(--on)}
+.pill.ok{background:var(--olive);color:var(--on)}.pill.ans{background:#3E6B4A;color:#fff}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;line-height:1.12;margin:8px 0 6px}
+.txt{margin:0 0 8px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:4px 16px 8px}
+.imgs figure{margin:0;font-size:12px;color:var(--muted)}
+.imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#fff;cursor:zoom-in;display:block;margin-bottom:4px}
+.imgs a{color:var(--accent)}
+.links{padding:0 16px 6px;font-size:14px}.links a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-block;margin:0 14px 4px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:6px 16px 10px}
+.opts.noimg{grid-template-columns:1fr}
+.o{border:1px solid var(--line);border-radius:14px;background:var(--field);cursor:pointer;overflow:hidden;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column}
+.o img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f3efe8}
+.o span{padding:8px 10px;display:block}.o b{font-weight:600;font-size:14px;display:block}.o small{color:var(--muted);font-size:12px}
+.o small a{color:var(--accent)}
+.o.sel{border-color:var(--olive);box-shadow:0 0 0 2px var(--olive)}
+.o.prev{border-color:var(--accent)}
+.form{padding:4px 16px 14px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--field);color:var(--ink);resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:600 14px "Instrument Sans",sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--olive);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
+.log{border-top:1px solid var(--line);padding:10px 16px 12px;font-size:14px}
+.log div{margin:0 0 8px}.log .w{font-size:12px;color:var(--muted)}
+.log .me{border-left:3px solid var(--accent);padding-left:8px}
+.closedby{padding:0 16px 12px;color:var(--olive);font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.foot{font-size:13px;color:var(--muted);margin-top:30px}
+</style>
+</head>
+<body>
+<header class="top"><nav id="nav"></nav></header>
+<main class="wrap">
+ <h1>Открытые вопросы</h1>
+ <p class="lead">Квартира Галины. Выбери вариант и нажми «Отправить», либо просто напиши комментарий. Если вопрос закрыт, нажми «Решено». Ответы сразу сохраняются, новые вопросы появляются здесь же.</p>
+ <div id="list"></div>
+ <p class="foot" id="foot"></p>
+</main>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script src="questions.js?v=1"></script>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbxvyx2dNUykQD08biH0fTlAsZfYtVy61Lpaz347PkQwCBHu40dOyMfLHMHqmIfLu8GN-w/exec";
+var LOG=[],FILTER=location.hash==="#done"?"done":location.hash==="#answered"?"answered":"open",SEL={},SEEN={};
+try{SEEN=JSON.parse(localStorage.getItem("katyaSeen")||"{}")}catch(e){}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmtD(d){var m=String(d).match(/(\d{4})-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/);return m?m[3]+"."+m[2]+(m[4]?" "+m[4]:""):d}
+function api(action,data){return fetch(API,{method:"POST",body:JSON.stringify({action:action,data:data}),redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);return j.result})}
+function state(q){
+ var rows=LOG.filter(function(r){return r.id===q.id}),done=false,ans=null;
+ rows.forEach(function(r){if(r.act==="done")done=true;if(r.act==="reopen")done=false;if(r.act==="answer"&&r.choice)ans=r});
+ if(q.closed)done=true;
+ return{rows:rows,done:done,ans:ans,answered:rows.length>0}
+}
+function bucket(q,s){return s.done?"done":s.answered?"answered":"open"}
+function nav(){
+ var c={open:0,answered:0,done:0};
+ QUESTIONS.forEach(function(q){c[bucket(q,state(q))]++});
+ var L=[["open","Ждут ответа"],["answered","Есть ответ"],["done","Решено"]];
+ document.getElementById("nav").innerHTML=L.map(function(l){return'<button data-f="'+l[0]+'" class="'+(FILTER===l[0]?"on":"")+'">'+l[1]+"<b>"+c[l[0]]+"</b></button>"}).join("");
+}
+function card(q){
+ var s=state(q),h="",isNew=!SEEN[q.id];
+ h+='<article class="q'+(q.urgent&&!s.done?" urgent":"")+'" id="'+esc(q.id)+'"><div class="qh"><div class="meta">';
+ if(q.room)h+='<span class="pill">'+esc(q.room)+"</span>";
+ if(q.urgent&&!s.done)h+='<span class="pill u">Срочно, до НГ</span>';
+ if(isNew&&!s.answered)h+='<span class="pill new">Новый</span>';
+ if(s.done)h+='<span class="pill ok">Решено</span>';else if(s.answered)h+='<span class="pill ans">Ответ отправлен</span>';
+ h+="<span>добавлен "+fmtD(q.added)+"</span></div>";
+ h+="<h2>"+esc(q.title)+"</h2>";
+ if(q.text)h+='<p class="txt">'+esc(q.text)+"</p>";
+ h+="</div>";
+ if(q.img&&q.img.length){h+='<div class="imgs">'+q.img.map(function(i){return"<figure><img loading=lazy src=\""+esc(i.src)+"\" data-z=\""+esc(i.src)+"\" alt=\"\">"+esc(i.cap||"")+(i.u?' · <a href="'+esc(i.u)+'" target="_blank" rel="noopener">ссылка</a>':"")+"</figure>"}).join("")+"</div>"}
+ if(q.links&&q.links.length)h+='<div class="links">'+q.links.map(function(l){return'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+" ↗</a>"}).join("")+"</div>";
+ if(q.closed)h+='<div class="closedby">'+esc(q.closed)+"</div>";
+ if(q.pick&&q.pick.length){
+  var hasImg=q.pick.some(function(o){return o.img}),cur=SEL[q.id]!=null?SEL[q.id]:(s.ans?s.ans.choice:null);
+  h+='<div class="opts'+(hasImg?"":" noimg")+'">'+q.pick.map(function(o){
+   return'<button class="o'+(cur===o.label?" sel":"")+'" data-q="'+esc(q.id)+'" data-o="'+esc(o.label)+'">'+(o.img?'<img loading=lazy src="'+esc(o.img)+'" alt="">':"")+"<span><b>"+esc(o.label)+"</b>"+(o.sub?"<small>"+esc(o.sub)+"</small>":"")+(o.url?' <small><a href="'+esc(o.url)+'" target="_blank" rel="noopener">на сайте ↗</a></small>':"")+"</span></button>"}).join("")+"</div>";
+ }
+ if(!q.closed){
+  h+='<div class="form"><textarea data-c="'+esc(q.id)+'" placeholder="Комментарий (необязательно)"></textarea><div class="btns">';
+  h+='<button class="btn" data-send="'+esc(q.id)+'">Отправить</button>';
+  h+=s.done?'<button class="btn sec" data-reopen="'+esc(q.id)+'">Открыть снова</button>':'<button class="btn ok" data-done="'+esc(q.id)+'">Решено</button>';
+  h+='</div><div class="msg" data-m="'+esc(q.id)+'"></div></div>';
+ }
+ var items=s.rows.map(function(r){return{t:r.t,me:0,h:'<span class="w">'+fmtD(r.t)+" · "+esc(r.who||"Катя")+" · "+({answer:"ответ",done:"решено",reopen:"открыт снова",comment:"комментарий"}[r.act])+"</span><br>"+(r.choice?"<b>"+esc(r.choice)+"</b>"+(r.comment?"<br>":""):"")+esc(r.comment).replace(/\n/g,"<br>")}});
+ (q.notes||[]).forEach(function(n){items.push({t:n.t,me:1,h:'<span class="w">'+fmtD(n.t)+" · Алекс</span><br>"+esc(n.text)})});
+ items.sort(function(a,b){return a.t<b.t?-1:1});
+ if(items.length)h+='<div class="log">'+items.map(function(i){return'<div class="'+(i.me?"me":"")+'">'+i.h+"</div>"}).join("")+"</div>";
+ return h+"</article>";
+}
+function render(){
+ nav();
+ var qs=QUESTIONS.filter(function(q){return bucket(q,state(q))===FILTER});
+ if(FILTER==="open")qs.sort(function(a,b){return(b.urgent||0)-(a.urgent||0)});
+ document.getElementById("list").innerHTML=qs.length?qs.map(card).join(""):'<p class="empty">'+(FILTER==="open"?"Все вопросы отвечены. Спасибо!":"Пока пусто")+"</p>";
+}
+function markSeen(){QUESTIONS.forEach(function(q){SEEN[q.id]=1});try{localStorage.setItem("katyaSeen",JSON.stringify(SEEN))}catch(e){}}
+function load(){
+ document.getElementById("foot").textContent="Загружаю ответы…";
+ return api("qlist",{}).then(function(r){LOG=r||[];document.getElementById("foot").textContent="Ответы загружены "+new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+"."})
+ .catch(function(e){document.getElementById("foot").textContent="Не удалось загрузить ответы ("+e.message+"). Обнови страницу."});
+}
+function send(id,act){
+ var q=QUESTIONS.filter(function(x){return x.id===id})[0];
+ var ta=document.querySelector('[data-c="'+id+'"]'),m=document.querySelector('[data-m="'+id+'"]');
+ var comment=ta?ta.value.trim():"",choice=SEL[id]||"";
+ if(act==="answer"&&!choice&&!comment){m.textContent="Выбери вариант или напиши комментарий.";return}
+ if(act==="answer"&&!choice)act="comment";
+ var btns=document.querySelectorAll('#'+CSS.escape(id)+" .btn");btns.forEach(function(b){b.disabled=true});
+ m.textContent="Отправляю…";
+ var row={id:id,q:q.title,act:act,choice:choice,comment:comment};
+ api("qadd",row).then(function(){
+  LOG.push({t:new Date().toISOString().slice(0,16).replace("T"," "),id:id,act:act,choice:choice,comment:comment,who:"Катя"});
+  delete SEL[id];render();
+  var el=document.getElementById(id);
+  if(!el){var n=document.createElement("p");n.className="empty";n.textContent="Отправлено, спасибо!";document.getElementById("list").prepend(n);setTimeout(function(){n.remove()},2500)}
+ }).catch(function(e){m.textContent="Не отправилось: "+e.message+". Попробуй ещё раз.";btns.forEach(function(b){b.disabled=false})});
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("button,[data-z]");if(!t)return;
+ if(t.dataset.f){FILTER=t.dataset.f;history.replaceState(null,"",FILTER==="open"?location.pathname:"#"+FILTER);render();window.scrollTo(0,0);return}
+ if(t.dataset.z){var z=document.getElementById("zoom");z.querySelector("img").src=t.dataset.z;z.classList.add("on");return}
+ if(t.dataset.o!=null&&!e.target.closest("a")){var id=t.dataset.q;SEL[id]=SEL[id]===t.dataset.o?"":t.dataset.o;
+  document.querySelectorAll('.o[data-q="'+id+'"]').forEach(function(b){b.classList.toggle("sel",b.dataset.o===SEL[id])});return}
+ if(t.dataset.send)send(t.dataset.send,"answer");
+ if(t.dataset.done)send(t.dataset.done,"done");
+ if(t.dataset.reopen)send(t.dataset.reopen,"reopen");
+});
+document.getElementById("zoom").onclick=function(){this.classList.remove("on")};
+render();load().then(function(){render();setTimeout(markSeen,4000)});
+})();
+</script>
+</body>
+</html>
