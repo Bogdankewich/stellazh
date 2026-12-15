@@ -152,12 +152,13 @@ function card(q){
 var ROOMS=["Гостиная","Коридор","Детская старшей","Детская младшей","Мастер-спальня","Свет","Мебель"];
 function sideList(){
  var g={},order=ROOMS.slice();
- QUESTIONS.forEach(function(q){var r=q.room||"Другое";if(order.indexOf(r)<0)order.push(r);(g[r]=g[r]||[]).push(q)});
+ QUESTIONS.forEach(function(q){if(bucket(q,state(q))!==FILTER)return;var r=q.room||"Другое";if(order.indexOf(r)<0)order.push(r);(g[r]=g[r]||[]).push(q)});
  var h="";
  order.forEach(function(r){if(!g[r])return;h+="<h4>"+esc(r)+"</h4>";
   g[r].forEach(function(q){var s=state(q),b=bucket(q,s),c=b==="done"?"ok":q.urgent?"u":"";
    h+='<a href="#'+esc(q.id)+'" data-go="'+esc(q.id)+'" class="'+(b==="done"?"d":"")+'"><i class="'+c+'"></i><span>'+esc(q.title)+"</span></a>"})});
- h+='<div class="legend"><span><i class="u"></i>срочно</span><span><i></i>ждёт ответа</span><span><i class="ok"></i>решено</span></div>';
+ if(!h)h='<p class="legend">'+(FILTER==="open"?"Все вопросы отвечены":"Пока ничего не решено")+"</p>";
+ if(FILTER==="open")h+='<div class="legend"><span><i class="u"></i>срочно</span><span><i></i>ждёт ответа</span></div>';
  document.getElementById("side").innerHTML=h;
 }
 function go(id){
