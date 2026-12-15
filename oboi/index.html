@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Обои по комнатам</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE6DC;--card:#F5F0E8;--ink:#2A2825;--muted:#746C60;--accent:#8A6C43;--olive:#5E6040;--rust:#B5482C;--wine:#6E2A33;--line:#D8CFC0;--on:#F5F0E8}
+@media (prefers-color-scheme:dark){:root{--bg:#1E1D1B;--card:#282825;--ink:#EDE7DB;--muted:#A89F90;--accent:#C2A272;--olive:#A3A67A;--rust:#D9795C;--wine:#C26A76;--line:#3A3835;--on:#1E1D1B}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.top nav{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top a{flex:none;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.top a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;line-height:1.05;margin:26px 0 6px}
+.lead{color:var(--muted);margin:0 0 6px;max-width:680px}
+.upd{font-size:13px;color:var(--muted);margin:0 0 8px}
+section{scroll-margin-top:64px;margin-top:38px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.1;margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.st{font:600 12px "Instrument Sans",sans-serif;padding:4px 10px;border-radius:999px;color:var(--on);background:var(--olive)}
+.st.open{background:var(--accent)}.st.urgent{background:var(--rust)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 16px;max-width:760px}
+.brief ul{margin:0;padding-left:18px}.brief li{margin:2px 0}
+.brief .q{color:var(--rust);font-weight:600}
+h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.rec{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.ph{position:relative;aspect-ratio:1/1;background:#fff;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;background:#f3efe8}
+.ph .sw{display:flex;align-items:flex-end;padding:10px;font-size:12px;color:#5a5246}
+.tags{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(42,40,37,.82);color:#F5F0E8}
+.tag.k{background:var(--accent)}.tag.g{background:var(--olive)}.tag.ny{background:#3E6B4A}.tag.late{background:var(--rust)}
+.bd{padding:10px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.nm{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;line-height:1.1}
+.mk{font-size:13px;color:var(--muted)}
+.pr{font-weight:600;margin-top:4px}.pr small{font-weight:400;color:var(--muted);font-size:13px}
+.ft{font-size:13px;color:var(--muted)}
+.why{font-size:14px;color:var(--accent);font-style:italic;margin-top:2px}
+.bd a{margin-top:auto;padding-top:8px;font-size:14px;color:var(--accent);font-weight:600;text-decoration:none}
+.bd a:hover{text-decoration:underline}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.colors figure{margin:0;width:62px;text-align:center;font-size:11px;color:var(--muted)}
+.colors img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.colors figure.on img{outline:2px solid var(--accent);outline-offset:1px}
+.foot{margin-top:40px;font-size:13px;color:var(--muted)}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+</style>
+</head>
+<body>
+<header class="top"><nav id="nav"></nav></header>
+<main class="wrap" id="view"></main>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+(function(){
+// Обои по комнатам. Источник: переписка с Катей и голосовые Галины 10–15.12.2026. Цены сверены 15.12.
+var PD="https://www.papelesdecorativos.com/";
+function pd(path,ids){var slug=path.split("/").pop().replace(/^\d+-/,"").replace(/\.html$/,"");return{url:PD+path,img:ids.map(function(i){return PD+i+"-thickbox_default/"+slug+".jpg"})}}
+var ARTE="https://edge.arte-international.com/media/";
+function arte(id,f){return ARTE+id+"/conversions/"+f+"_Packshot_Web_LR-medium-two-thirds.jpg"}
+function x(o,p){for(var k in p)o[k]=p[k];return o}
+
+var ROOMS=[
+ {id:"living",short:"Гостиная и столовая",dot:"#C9B9A0",title:"Гостиная, столовая и стена за роялем",st:"Выбрано, цвет за Катей",stc:"",
+  brief:["Везде одни и те же обои: зона стола, стена за роялем и торец коридора.","Фаворит Кати: Arte Textura Ignis Montagna, цвет Pearl 63520A. Галине нравятся все варианты, цвет она доверяет Кате.","Заказываем в Испании, так быстрее.","За роялем стеллажа не будет: обои, подсветка, полочки или ряд семейных фото."],
+  groups:[{t:"Варианты, которые прислала Катя",items:[
+   {name:"Montagna, Pearl 63520A",mk:"Arte · коллекция Textura Ignis",img:[arte("bffe29b8-92a7-423c-9fbb-3739963210f6","Merino_Montagna_63520")],url:"https://www.arte-international.com/es/colecciones/textura-ignis/montagna-1/63520A",
+    price:"≈169 € за рулон",pn:"у онлайн-дилеров, цену уточнить у продавца",ft:"Рулон 10,05 × 0,70 м = 7 м² · без подгонки рисунка · фактура как у шерсти букле",tags:[["k","★ Фаворит Кати"],["g","Галине нравится"]],rec:1,
+    why:"Мягкая фактура, как у букле. Этот вариант уже приняли в работу.",
+    colors:[["Pearl 63520A","bffe29b8-92a7-423c-9fbb-3739963210f6","Merino_Montagna_63520",1],["Alabaster 63521A","bf8a8acc-9448-4d28-8919-4f3d5c31ec0b","Merino_Montagna_63521"],["Beige 63522A","82bf6af5-ea2d-43f1-95bc-3a75ef5de780","Merino_Montagna_63522"]]},
+   {name:"Ovillo, Plaster 63540",mk:"Arte · коллекция Merino",img:[arte("d4f2082e-7a65-4214-bafe-1088aa0df721","Merino_Ovillo_63540")],url:"https://www.arte-international.com/es/colecciones/merino/ovillo/63540",
+    price:"≈169 € за рулон",pn:"у онлайн-дилеров",ft:"Рулон 10,05 × 0,70 м = 7 м² · тонкая фактура вязаной шерсти",tags:[["g","Галине нравится"]]},
+   {name:"Linen Uni, беж",mk:"Caselio · Leroy Merlin ES",sw:"#D8CBB6",url:"https://www.leroymerlin.es/productos/papel-pintado-vinilo-liso-beige-linen-uni-caselio-de-53cm-x-10-05m-limpieza-con-pano-humedo-metodo-de-pegado-aplicacion-cola-en-pared-75239591.html",
+    price:"цена на сайте",pn:"",ft:"Рулон 10,05 × 0,53 м · однотонный, фактура льна · моется влажной тряпкой",tags:[["g","Галине нравится"]]},
+   {name:"Kira, беж",mk:"Inspire · Leroy Merlin ES",sw:"#CFC1A9",url:"https://www.leroymerlin.es/productos/papel-pintado-vinilo-naturaleza-beige-kira-inspire-de-53cm-x-10-05m-lavable-apto-para-cocinas-banos-metodo-de-pegado-aplicacion-cola-en-pared-87084316.html",
+    price:"цена на сайте",pn:"",ft:"Рулон 10,05 × 0,53 м · моющиеся, подходят и для кухни",tags:[["g","Галине нравится"]]}
+  ]}]},
+ {id:"hall",short:"Коридор",dot:"#6E2A33",title:"Коридор",st:"Почти решено",stc:"open",
+  brief:["На торце обои, как в гостиной (Montagna).","Сам коридор в бордо: Галина за («без него скучно»).","<span class='q'>Не решено:</span> потолок. Галина хочет бордовый, Катя предлагала оставить белый."],
+  groups:[{t:"Ориентир по цвету бордо",items:[
+   x(pd("cocoon/94336-papel-pintado-caselio-cocoon-uni-ccon107998126.html",[280069,280070]),{name:"Cocoon Uni, гранат",mk:"Caselio · CCON 10799 81 26",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура трикотажа · отправка 7 раб. дней",tags:[["k","Катя: хороший цвет в коридор"]]})
+  ]}]},
+ {id:"older",short:"Детская старшей",dot:"#E2C9B8",title:"Детская старшей",st:"Срочно, до Нового года",stc:"urgent",
+  brief:["Обои на двух стенах в углу у изголовья кровати.","Нейтральные: однотонные, с размытым рисунком, бежевые или бежевые с розовым. Ничего чёткого.","Розового в комнате уже много (кровать, коврик), поэтому беж надёжнее.","Галине нравятся все однотонные. Ждёт наше предложение, чтобы Иван успел поклеить до НГ."],
+  groups:[{t:"Однотонные, которые прислала Катя (подходят обеим детским)",items:"PLAIN"}]},
+ {id:"younger",short:"Детская младшей",dot:"#E9B8C0",title:"Детская младшей",st:"Нужно выбрать",stc:"open",
+  brief:["Галине нравятся все однотонные (они в разделе выше).","Из цветных она отметила Casadeco Once Upon a Time (розовые ромбы) и Decoas Alice (гуси).","Окончательного выбора нет."],
+  groups:[{t:"С рисунком",items:[
+   x(pd("papel-pintado-infantil-y-bebes/94427-papel-pintado-infantil-casadeco-once-upon-a-time-3-carnival-day-outt202944286.html",[280417,280418]),{name:"Once Upon a Time, ромбы",mk:"Casadeco · OUTT 20294 42 86",price:"44,62 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый с белым · подгонка 13 см · 7 раб. дней",tags:[["g","Галине нравится"],["ny","7 раб. дней"]]}),
+   x(pd("papel-pintado-infantil-y-bebes/94672-papel-pintado-infantil-decoas-alice-goose-garden-027-ali.html",[281431,281432]),{name:"Alice, гуси",mk:"Decoas · 027-ALI",price:"51,91 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый фон, гуси и цветы · подгонка 53 см · 9 раб. дней",tags:[["g","Галине нравится"],["ny","9 раб. дней"]]}),
+   x(pd("papel-pintado-infantil-y-bebes/93977-papel-pintado-infantil-as-creation-kids-studio-79263-1.html",[278859,278860]),{name:"Kids Studio 79263-1",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, белый с серым · 9 раб. дней",tags:[]}),
+   x(pd("papel-pintado-infantil-y-bebes/93976-papel-pintado-infantil-as-creation-kids-studio-79263-2.html",[278855,278856]),{name:"Kids Studio 79263-2",mk:"A.S. Création",price:"48,75 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · деревья, серый с белым · 9 раб. дней",tags:[]}),
+   x(pd("papel-pintado-infantil-y-bebes/94186-papel-pintado-coordonne-bb-kids-blouse-peach-d00337n.html",[279575,279574]),{name:"BB Kids Blouse, персик",mk:"Coordonné · D00337_N",price:"83,63 €",pn:"за рулон",ft:"Рулон 10 × 0,50 м · полоски · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]})
+  ]}]},
+ {id:"master",short:"Мастер-спальня",dot:"#B9A587",title:"Мастер-спальня",st:"Не выбрано",stc:"open",
+  brief:["Катя предлагает обои с более выраженной фактурой. На тёмно-бежевом фоне хорошо встанет светлая кровать.","Altagamma Woven Галине кажется серым, бесцветным и дорогим. Нужно около 3 рулонов (Катя, навскидку).","Галина думает отказаться от персикового в спальне, чтобы комнаты не вышли одинаковыми."],
+  groups:[{t:"Варианты, которые прислала Катя",items:[
+   x(pd("altagamma-woven/82907-papel-pintado-sirpi-altagamma-woven-26140.html",[244892,244893]),{name:"Altagamma Woven 26140",mk:"Sirpi",price:"95,59 €",pn:"за рулон · 3 рулона ≈ 287 €",ft:"Рулон 10 × 0,52 м · тёмный беж с золотистым · фактура ткани · около 15 раб. дней",tags:[["late","Галине: «бесцветно»"]]}),
+   x(pd("papel-pintado-vinilico-liso-con-textura/78950-papel-pintado-cristiana-masi-pictura-pigmentum-39076.html",[233100]),{name:"Pictura Pigmentum 39076",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · зелёный, фактура краски · около 15 раб. дней",tags:[]}),
+   x(pd("le-lin-3/76235-papel-pintado-para-casamance-le-lin-3-f73818854.html",[224608]),{name:"Le Lin 3, F7381 88 54",mk:"Casamance",price:"107,67 €",pn:"за рулон",ft:"Рулон 10 × 0,70 м · коричневый, рельеф льна · 7 раб. дней",tags:[]})
+  ]}]}
+];
+var PLAIN=[
+ x(pd("natte/35153-papel-pintado-caselio-natte-uni-nae101561358.html",[100640]),{name:"Natté Uni, беж",mk:"Caselio · NAE 10156 13 58",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура плетения, лёгкий рельеф · 7 раб. дней",tags:[["k","★ Рекомендую старшей"],["ny","7 раб. дней"]],rec:1,
+  why:"Тёплый беж с мягкой фактурой: спокойно рядом с розовым, приезжает быстрее всех, без подгонки рисунка."}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/81171-papel-pintado-caselio-linen-edition-2-metallise-lni103231023.html",[240461,240462]),{name:"Linen Edition 2, беж с золотом",mk:"Caselio · LNI 10323 10 23",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · лён с металлизированным отблеском · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
+ x(pd("natte/35120-papel-pintado-caselio-natte-uni-metallise-nae101574022.html",[100588,100589]),{name:"Natté Métallisé, розовый с золотом",mk:"Caselio · NAE 10157 40 22",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · плетение с золотым отблеском · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/85307-papel-pintado-saint-honore-trendy-touch-1610-6817.html",[251047,251048]),{name:"Trendy Touch 1610-6817",mk:"Saint Honoré",price:"38,72 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, лёгкий рельеф · около 4 раб. дней",tags:[["ny","≈4 раб. дня"]]}),
+ x(pd("linen-2/62761-papel-pintado-caselio-linen-2-uni-linn68524407.html",[180867,180866]),{name:"Linen 2 Uni, розовый 4407",mk:"Caselio · LINN 6852 44 07",price:"44,85 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
+ x(pd("linen-2/62762-papel-pintado-caselio-linen-2-uni-linn68524622.html",[180868]),{name:"Linen 2 Uni, розовый 4622",mk:"Caselio · LINN 6852 46 22",price:"цена на сайте",pn:"",ft:"Рулон 10 × 0,53 м · матовый, фактура льна · 7 раб. дней",tags:[["ny","7 раб. дней"]]}),
+ x(pd("misaki/26793-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-020.html",[75535]),{name:"Misaki Omaki, розово-бежевый",mk:"JAB Anstoetz · 4-4092-020",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]}),
+ x(pd("misaki/26794-papel-pintado-jab-anstoetz-misaki-omaki-4-4092-072.html",[75537]),{name:"Misaki Omaki, розовый",mk:"JAB Anstoetz · 4-4092-072",price:"81,60 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · фактура циновки с блеском · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]}),
+ x(pd("papel-pintado-vinilico-liso-con-textura/78943-papel-pintado-cristiana-masi-pictura-pigmentum-39064.html",[233082]),{name:"Pictura Pigmentum 39064",mk:"Cristiana Masi",price:"63,66 €",pn:"за рулон",ft:"Рулон 10 × 0,53 м · розовый, фактура краски · около 15 раб. дней",tags:[["late","≈15 раб. дней"]]})
+];
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function card(o){
+  var ph=o.img?o.img.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(o.name)+'" loading="lazy" data-zoom>'}).join(""):'<div class="sw" style="background:'+o.sw+'">фото на сайте Leroy Merlin</div>';
+  var tags=(o.tags||[]).map(function(t){return '<span class="tag '+t[0]+'">'+esc(t[1])+'</span>'}).join("");
+  var colors=o.colors?'<div class="colors">'+o.colors.map(function(c){return '<figure class="'+(c[3]?'on':'')+'"><img src="'+ARTE+c[1]+'/conversions/'+c[2]+'_Packshot_Web_LR-thumb-square.jpg" data-full="'+arte(c[1],c[2])+'" alt="" data-zoom>'+esc(c[0])+'</figure>'}).join("")+'</div>':'';
+  return '<div class="card'+(o.rec?' rec':'')+'"><div class="ph">'+ph+'<div class="tags">'+tags+'</div></div><div class="bd">'+
+    '<div class="nm">'+esc(o.name)+'</div><div class="mk">'+esc(o.mk)+'</div>'+
+    '<div class="pr">'+esc(o.price)+(o.pn?' <small>'+esc(o.pn)+'</small>':'')+'</div><div class="ft">'+esc(o.ft)+'</div>'+
+    (o.why?'<div class="why">'+esc(o.why)+'</div>':'')+colors+
+    '<a href="'+esc(o.url)+'" target="_blank" rel="noopener">Открыть на сайте →</a></div></div>';
+}
+var h='<h1>Обои по комнатам</h1><p class="lead">Всё, что Катя прислала по обоям, и что о них сказала Галина. По каждой комнате видно, что решено и что осталось выбрать.</p>'+
+  '<p class="upd">Обновлено 15.12.2026. Цены за рулон с сайтов магазинов, сроки отправки в рабочих днях.</p>';
+ROOMS.forEach(function(r){
+  h+='<section id="'+r.id+'"><h2>'+esc(r.title)+'<span class="st '+r.stc+'">'+esc(r.st)+'</span></h2><div class="brief"><ul>'+r.brief.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul></div>';
+  r.groups.forEach(function(g){var it=g.items==="PLAIN"?PLAIN:g.items;h+='<h3>'+esc(g.t)+'</h3><div class="grid">'+it.map(card).join("")+'</div>'});
+  h+='</section>';
+});
+h+='<p class="foot">Обои из Испании (papelesdecorativos.com, Arte, Leroy Merlin ES). Количество рулонов считаем по размерам стен перед заказом.</p>';
+document.getElementById("view").innerHTML=h;
+document.getElementById("nav").innerHTML=ROOMS.map(function(r){return '<a href="#'+r.id+'"><i style="background:'+r.dot+'"></i>'+esc(r.short)+'</a>'}).join("");
+var z=document.getElementById("zoom");
+document.addEventListener("click",function(e){var t=e.target;
+  if(t.hasAttribute&&t.hasAttribute("data-zoom")){z.querySelector("img").src=t.getAttribute("data-full")||t.src;z.classList.add("on")}
+  else if(z.contains(t))z.classList.remove("on")});
+})();
+</script>
+</body>
+</html>
