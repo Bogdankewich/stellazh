@@ -198,7 +198,7 @@ function elevSVG(e){var k=0.1,C=2500,F=20+C*k,ST='stroke="#9c8e78" stroke-width=
  var zx2=X+900*k,used=e.wall.reduce(function(a,c){return a+c[0]},0),cx=zx2+(1600-used)*k;
  if(1600-used>0){g+=T(zx2+(1600-used)*k/2,F-46,"свободно",'font-size="9" fill="#6b5d48"')+T(zx2+(1600-used)*k/2,F-35,String(1600-used),'font-size="9" fill="#6b5d48"')}
  e.wall.forEach(function(c){g+=cab(cx,c[0],c[1],c[2]);cx+=c[0]*k});
- g+=door(zx2+1820*k,1007*k,"входная дверь");
+ g+=T(zx2+(1820+503)*k,F-2150*k/2-6,"сюда открывается",'font-size="9" fill="#b3a68f"')+T(zx2+(1820+503)*k,F-2150*k/2+6,"входная дверь",'font-size="9" fill="#b3a68f"');
  g+=dim(zx2,1600*k,"1600 макс.")+dim(zx2+1600*k,220*k,"220")+dim(zx2+1820*k,1007*k,"1007");
  var W=X+RW+10;return '<svg viewBox="0 0 '+W+' '+(F+32)+'" style="width:100%;display:block;margin:12px 0 0;background:#fff;border-radius:10px" role="img">'+g+'</svg>'}
 function wallsSVG(o){if(!o.walls)return"";var k=0.12,H=1400*k,gap=40,x=10,parts=[],W=0;
