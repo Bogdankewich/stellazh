@@ -178,7 +178,7 @@ function elevSVG(e){var k=0.1,C=2500,F=20+C*k,ST='stroke="#9c8e78" stroke-width=
  function R(x,y,w,h,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+a+'/>'}
  function T(x,y,t,a){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" '+(a||'font-size="10" fill="#6b5d48"')+'>'+esc(t)+'</text>'}
  function dim(x,w,t){return '<line x1="'+x+'" y1="'+(F+10)+'" x2="'+(x+w)+'" y2="'+(F+10)+'" stroke="#9c8e78"/><line x1="'+x+'" y1="'+(F+6)+'" x2="'+x+'" y2="'+(F+14)+'" stroke="#9c8e78"/><line x1="'+(x+w)+'" y1="'+(F+6)+'" x2="'+(x+w)+'" y2="'+(F+14)+'" stroke="#9c8e78"/>'+T(x+w/2,F+24,t)}
- function door(x,w){return R(x+4,F-2150*k,w-8,2150*k,'fill="#fff" '+ST)+'<circle cx="'+(x+w-14)+'" cy="'+(F-1050*k)+'" r="2" fill="#9c8e78"/>'+T(x+w/2,F-2150*k/2,"дверь",'font-size="10" fill="#b3a68f"')}
+ function door(x,w,l){return R(x+4,F-2150*k,w-8,2150*k,'fill="#fff" '+ST)+'<circle cx="'+(x+w-14)+'" cy="'+(F-1050*k)+'" r="2" fill="#9c8e78"/>'+T(x+w/2,F-2150*k/2,l||"дверь",'font-size="10" fill="#b3a68f"')}
  function cab(x,w,l,boot,h){h=h||1185;var lg=150*k,y=F-h*k,o=R(x,y,w*k,(h-150)*k,'fill="#fff" stroke="#8a6d3b" stroke-width="2"')+'<line x1="'+(x+3)+'" y1="'+(F-lg)+'" x2="'+(x+3)+'" y2="'+F+'" stroke="#c9a04a" stroke-width="2.5"/><line x1="'+(x+w*k-3)+'" y1="'+(F-lg)+'" x2="'+(x+w*k-3)+'" y2="'+F+'" stroke="#c9a04a" stroke-width="2.5"/>';
   if(boot){var bx=x+(w-boot)*k;o+='<line x1="'+bx+'" y1="'+y+'" x2="'+bx+'" y2="'+(F-lg)+'" stroke="#8a6d3b" stroke-width="1.5"/>'+'<text x="'+(bx+boot*k/2+3)+'" y="'+(y+(h-150)*k/2)+'" text-anchor="middle" font-size="9" fill="#8a6d3b" transform="rotate(-90 '+(bx+boot*k/2+3)+' '+(y+(h-150)*k/2)+')">сапоги</text>'}
   return o+T(x+(w-(boot||0))*k/2,y+16,l,'font-size="13" font-weight="700" fill="#3c2f19"')}
@@ -193,12 +193,12 @@ function elevSVG(e){var k=0.1,C=2500,F=20+C*k,ST='stroke="#9c8e78" stroke-width=
  var mx=dx+960*k;g+=R(mx+(1225-600)*k/2,F-(250+1650)*k,600*k,1650*k,'rx="'+(300*k)+'" fill="#e9eef0" stroke="#c9a04a" stroke-width="2"')+T(mx+1225*k/2,F-(250+825)*k,"AYORI",'font-size="9" fill="#8a7a5e"');
  g+=dim(sx,1031*k,"1031")+dim(dx,960*k,"960")+dim(mx,1225*k,"1225");
  /* right wall */
- X=10+3546*k+40;var RW=(900+1600+220+1007)*k;g+=T(X+RW/2,12,"Стена у входной двери",'font-size="12" font-weight="600" fill="#5b4a2e"');
+ X=10+3546*k+40;var RW=(900+1600+220+1007)*k;g+=T(X+RW/2,12,"Стена с обувницей у входа",'font-size="12" font-weight="600" fill="#5b4a2e"');
  g+=R(X,20,RW,C*k,'fill="#f6f1e8" '+ST);g+=door(X,900*k);
  var zx2=X+900*k,used=e.wall.reduce(function(a,c){return a+c[0]},0),cx=zx2+(1600-used)*k;
  if(1600-used>0){g+=T(zx2+(1600-used)*k/2,F-46,"свободно",'font-size="9" fill="#6b5d48"')+T(zx2+(1600-used)*k/2,F-35,String(1600-used),'font-size="9" fill="#6b5d48"')}
  e.wall.forEach(function(c){g+=cab(cx,c[0],c[1],c[2]);cx+=c[0]*k});
- g+=R(zx2+1820*k,20,1007*k,C*k,'fill="#ebe5da" '+ST);
+ g+=door(zx2+1820*k,1007*k,"входная дверь");
  g+=dim(zx2,1600*k,"1600 макс.")+dim(zx2+1600*k,220*k,"220")+dim(zx2+1820*k,1007*k,"1007");
  var W=X+RW+10;return '<svg viewBox="0 0 '+W+' '+(F+32)+'" style="width:100%;display:block;margin:12px 0 0;background:#fff;border-radius:10px" role="img">'+g+'</svg>'}
 function wallsSVG(o){if(!o.walls)return"";var k=0.12,H=1400*k,gap=40,x=10,parts=[],W=0;
