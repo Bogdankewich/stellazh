@@ -133,7 +133,7 @@ var STEPS=[
  ]},
   {id:"shoe",short:"Обувницы",title:"Обувницы: с местом для сапог",lead:"Основная обувница 110 см встаёт на стену 160 см, в её боковом отсеке шириной 28,5 см высокие сапоги стоят боком. Все варианты белые, с рифлёным фасадом и золотыми ножками.",
   opts:[
-  {id:"b110e80",name:"Две: 110 у стены + 80 у входа",sub:"белые, рифлёный фасад, золотые ножки",shop:"Vente-unique",price:230.19,img:[C+"5318/5318054/large/0/71259570.webp",C+"5242/5242772/large/0/69102501.webp"],
+  {id:"b110e80",name:"Две: 110 у входной двери + 80 у гостиной",sub:"белые, рифлёный фасад, золотые ножки",shop:"Vente-unique",price:230.19,img:[C+"5318/5318054/large/0/71259570.webp",C+"5242/5242772/large/0/69102501.webp"],
    elev:{entry:[800,"80"],wall:[[1100,"110",285]],sockets:1},
    url:"https://www.vente-unique.com/p/armoire-a-chaussures-etroite-110-24-118-5-cm-2-etageres-a-chaussures-inclinables-rangement-pour-porte-laterale-pieds-en-epingle-a-cheveux-en-metal-dore-blanc",url2:"https://www.vente-unique.com/p/meuble-a-chaussures-avec-2-tiroirs-et-2-compartiments-abattants-blanc-a-stries-verticales",l1:"Обувница 110 на сайте",l2:"Обувница 80 на сайте",
    dl:"22–29 декабря",ny:1,tags:["Нужно перенести розетки"],rec:"Место для сапог плюс вторая обувница той же серии, обе привезут до 29 декабря",
@@ -183,7 +183,7 @@ function elevSVG(e){var k=0.1,C=2500,F=20+C*k,ST='stroke="#9c8e78" stroke-width=
   if(boot){var bx=x+(w-boot)*k;o+='<line x1="'+bx+'" y1="'+y+'" x2="'+bx+'" y2="'+(F-lg)+'" stroke="#8a6d3b" stroke-width="1.5"/>'+'<text x="'+(bx+boot*k/2+3)+'" y="'+(y+(h-150)*k/2)+'" text-anchor="middle" font-size="9" fill="#8a6d3b" transform="rotate(-90 '+(bx+boot*k/2+3)+' '+(y+(h-150)*k/2)+')">сапоги</text>'}
   return o+T(x+(w-(boot||0))*k/2,y+16,l,'font-size="13" font-weight="700" fill="#3c2f19"')}
  /* left: entrance wall + door + mirror wall */
- X=10;g+=T(X+3546*k/2,12,"Вход и зеркало",'font-size="12" font-weight="600" fill="#5b4a2e"');
+ X=10;g+=T(X+3546*k/2,12,"Стена с зеркалом, со стороны гостиной",'font-size="12" font-weight="600" fill="#5b4a2e"');
  g+=R(X,20,3546*k,C*k,'fill="#f6f1e8" '+ST);
  g+=R(X,F-767*k,330*k,767*k,'fill="#e6dfd2" '+ST);
  var sx=X+330*k;for(var i=0;i<231*k;i+=3)g+='<line x1="'+(sx+i)+'" y1="20" x2="'+(sx+i)+'" y2="'+F+'" stroke="#c7ab7d" stroke-width="1.6"/>';
@@ -193,7 +193,7 @@ function elevSVG(e){var k=0.1,C=2500,F=20+C*k,ST='stroke="#9c8e78" stroke-width=
  var mx=dx+960*k;g+=R(mx+(1225-600)*k/2,F-(250+1650)*k,600*k,1650*k,'rx="'+(300*k)+'" fill="#e9eef0" stroke="#c9a04a" stroke-width="2"')+T(mx+1225*k/2,F-(250+825)*k,"AYORI",'font-size="9" fill="#8a7a5e"');
  g+=dim(sx,1031*k,"1031")+dim(dx,960*k,"960")+dim(mx,1225*k,"1225");
  /* right wall */
- X=10+3546*k+40;var RW=(900+1600+220+1007)*k;g+=T(X+RW/2,12,"Стена напротив",'font-size="12" font-weight="600" fill="#5b4a2e"');
+ X=10+3546*k+40;var RW=(900+1600+220+1007)*k;g+=T(X+RW/2,12,"Стена у входной двери",'font-size="12" font-weight="600" fill="#5b4a2e"');
  g+=R(X,20,RW,C*k,'fill="#f6f1e8" '+ST);g+=door(X,900*k);
  var zx2=X+900*k,used=e.wall.reduce(function(a,c){return a+c[0]},0),cx=zx2+(1600-used)*k;
  if(1600-used>0){g+=T(zx2+(1600-used)*k/2,F-46,"свободно",'font-size="9" fill="#6b5d48"')+T(zx2+(1600-used)*k/2,F-35,String(1600-used),'font-size="9" fill="#6b5d48"')}
