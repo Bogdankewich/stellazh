@@ -94,7 +94,7 @@ var VU="https://www.vente-unique.com/p/", C="https://cdn1.vente-unique.com/thumb
 var MDM="https://www.maisonsdumonde.com/FR/fr/p/";
 // Шорт-лист Галины 14–15.12. Заказ с доставкой во Францию: vente-unique.com и Maisons du Monde FR. Цены и сроки сверены 15.12; «успеет к НГ» = привезут до 24–26.12.
 var STEPS=[
- {id:"bar",short:"Стулья",title:"Стулья к кухонному острову",lead:"Нужны к Новому году. Оба варианта по высоте сиденья подходят к острову.",
+ {id:"bar",hidden:1,short:"Стулья",title:"Стулья к кухонному острову",lead:"Нужны к Новому году. Оба варианта по высоте сиденья подходят к острову.",
   qty:{label:"Сколько стульев нужно",hint:"Наборы по 2 стула пересчитаем сами",def:2,min:1,max:6},
   opts:[
   {id:"polpona",name:"POLPONA",sub:"бархат беж, золотые ножки",shop:"Vente-unique",price:199.99,per:2,url:VU+"lot-de-2-tabourets-de-bar-en-velours-et-metal-dore-beige-polpona",img:[C+"559/559947/large/0/67161411.webp"],
@@ -104,7 +104,7 @@ var STEPS=[
    dl:"около 6 недель, конец января",ny:0,
    facts:"Сиденье 65 см · 47 × 51 × 92,5 см",pros:["Тот самый стул с фото, понравился вживую","Сиденье 65 см, под остров","К Новому году можно успеть, только если он есть в магазине Maisons du Monde в Андорре"],cons:["Самый дорогой: 119 € за стул","Отдельный заказ"]}
  ]},
- {id:"mir",short:"Зеркало",title:"Зеркало в коридор",lead:"Все варианты вешаются на стену и не больше 80 × 200 см. Зеркало с подсветкой подходит, только если Иван выведет туда свет.",
+ {id:"mir",hidden:1,short:"Зеркало",title:"Зеркало в коридор",lead:"Все варианты вешаются на стену и не больше 80 × 200 см. Зеркало с подсветкой подходит, только если Иван выведет туда свет.",
   opts:[
   {id:"ayori",name:"AYORI",sub:"мягкая форма, светлая сосна",shop:"Vente-unique",price:109.99,url:VU+"ayori-miroir-organique-en-bois-de-pin-l-60-x-h-165-cm-naturel-clair-ayori",img:[C+"4865/4865765/large/0/70664262.webp"],
    dl:"18–24 декабря",ny:1,rec:"Галине понравилось, нейтральное, как она хотела, и привезут до 24 декабря",
@@ -131,26 +131,27 @@ var STEPS=[
    dl:"32–33 недели, август 2027",ny:0,
    facts:"70 × 170 см, массив гевеи",pros:["Отмечено «возможно»","Та же мягкая форма, что у AYORI, но в тёмном дереве"],cons:["Сейчас везут больше полугода"]}
  ]},
- {id:"shoe",short:"Обувницы",title:"Обувницы: готовые сочетания",lead:"Все сочетания помещаются в стену 160 см. В парах у обеих обувниц одинаковая глубина, поэтому фасады стоят в одну линию.",
+  {id:"shoe",short:"Обувницы",title:"Обувницы: с местом для сапог",lead:"Все варианты помещаются в стену 160 см и имеют высокий отсек для сапог. Глубина у всех 24 см, поэтому в паре фасады стоят в одну линию. Все продают партнёры Vente-unique, доставка отдельная.",
   opts:[
-  {id:"s2",name:"Одна с рифлёным фасадом",sub:"белая, золотые ножки",shop:"Vente-unique",price:160.20,img:[C+"5208/5208694/large/0/68579338.webp"],wall:[["110",110]],
-   url:"https://www.vente-unique.com/p/meuble-a-chaussures-110-x-24-x-120-cm-blanc-avec-facade-striee-et-pieds-dores-1-tiroir-2-abattants-et-1-porte-laterale",
-   dl:"23–28 декабря",ny:0,rec:"Это выбор Галины: белая с золотыми ножками",
-   facts:"110 × 24 × 120 см",pros:["Отмечена «нравится»","Самая нарядная: рифлёный фасад и золотые ножки","Остаётся 50 см под банкетку или вазу"],cons:["Продавец-партнёр (JINGHAN), отдельная доставка","К Новому году впритык: 23–28 декабря"]},
-  {id:"fralyn",name:"Две навесные FRALYN",sub:"2 × белая с золотом, 4 откидные секции",shop:"Vente-unique",price:299.98,img:[C+"4385/4385458/large/0/70659993.webp",C+"4385/4385458/large/0/70659993.webp"],wall:[["80",80],["80",80]],
-   url:VU+"fralyn-meuble-a-chaussures-avec-4-compartiments-abattants-blanc-et-dore-fralyn-de-pascal-morabito",
-   dl:"18–22 декабря",ny:1,
-   facts:"Вместе 160 × 25 × 80 см · 2 × 149,99 €",pros:["Висят на стене, пол под ними свободен","Белое с золотом, дизайн Pascal Morabito"],cons:["Иван должен закрепить их на стене","Ровно 160 см, без запаса"]},
-  {id:"s5x2",name:"Две одинаковые с открытым ящиком",sub:"2 × белая, 2 откидные секции",shop:"Vente-unique",price:171.98,img:[C+"5036/5036970/large/0/66730185.webp",C+"5036/5036970/large/0/66730185.webp"],wall:[["80",80],["80",80]],
-   url:VU+"meuble-a-chaussures-80x24x102-cm-blanc-avec-2-abattants",
-   dl:"23 декабря – 7 января",ny:0,
-   facts:"Вместе 160 × 24 × 102 см · 2 × 85,99 €",pros:["Отмечена «нравится»","Ниже (102 см), сверху удобно класть ключи и сумку","Открытый ящик внизу у каждой"],cons:["Без золотых ножек","Ровно 160 см, без запаса"]},
-  {id:"s14",name:"Одна широкая с ящиками",sub:"белая, 2 двери и 2 ящика, золотые ножки",shop:"Vente-unique",price:174.99,img:[C+"4625/4625909/large/0/55225927.webp"],wall:[["140",140]],
-   url:VU+"meuble-a-chaussures-moderne-140x39x84-cm-2-portes-et-2-tiroirs-etageres-reglables-pieds-dores-blanc",
-   dl:"24–30 декабря",ny:0,
-   facts:"140 × 39 × 84 см",pros:["Похожа на фото, которое Галина прислала 15.12","Ящики для мелочей, полки регулируются"],cons:["Глубже остальных: 39 см, забирает проход в коридоре"]}
+  {id:"b110x50",name:"Пара: 110 с отсеком для сапог + узкая 50",sub:"белые, золотые ножки у большой",shop:"Vente-unique",price:260.09,img:[C+"5023/5023956/large/0/66394923.webp","https://cdn1.vente-unique.com/thumbnails/product/5166/5166975/large/0/67996864.webp"],wall:[["110",110],["50",50]],
+   url:"https://www.vente-unique.com/p/meuble-a-chaussures-etroit-meuble-avec-3-abattants-et-1-porte-rangement-chaussures-en-bois-pour-entree-110x24x118-5-cm-blanc",
+   url2:"https://www.vente-unique.com/p/meuble-a-chaussures-avec-tiroir-et-2-abattants-blanc-50-24-95-cm",
+   dl:"22 декабря – 8 января",ny:0,rec:"Две обувницы ровно в 160 см, и у большой отсек для сапог шириной 28,5 см: высокие сапоги встают боком",
+   facts:"110 × 24 × 118,5 см (160,10 €) + 50 × 24 × 95 см (99,99 €)",pros:["Отсек для сапог 28,5 см в ширину, высота 96,5 см","Вторая только с откидными ящиками и ящиком сверху","Обе глубиной 24 см"],cons:["Разный стиль: у узкой деревянная столешница, ручки-кнопки и нет ножек","Два продавца, две доставки","Ровно 160 см, без запаса"]},
+  {id:"b110",name:"Одна 110 с отсеком для сапог",sub:"белая, рифлёные откидные, золотые ножки",shop:"Vente-unique",price:160.10,img:[C+"5023/5023956/large/0/66394923.webp"],wall:[["110",110]],
+   url:"https://www.vente-unique.com/p/meuble-a-chaussures-etroit-meuble-avec-3-abattants-et-1-porte-rangement-chaussures-en-bois-pour-entree-110x24x118-5-cm-blanc",
+   dl:"22 декабря – 5 января",ny:0,
+   facts:"110 × 24 × 118,5 см · 3 откидных ящика + высокий отсек за дверцей",pros:["Отсек для сапог 28,5 см в ширину","Открытая полка сверху для коробок","Остаётся 50 см под банкетку"],cons:["Одной может не хватить на всю обувь"]},
+  {id:"b110f",name:"Одна 110, полностью рифлёная",sub:"белая, рифлёный фасад, золотые ножки",shop:"Vente-unique",price:151.30,img:[C+"5250/5250944/large/0/69976368.webp"],wall:[["110",110]],
+   url:"https://www.vente-unique.com/p/armoire-a-chaussures-110-24-118-5-cm-armoire-de-rangement-pour-chaussures-etagere-a-chaussures-avec-3-compartiments-rabattables-et-armoire-laterale",
+   dl:"22–28 декабря",ny:0,
+   facts:"110 × 24 × 118,5 см · 3 откидных ящика + высокий шкафчик сбоку",pros:["Привезут раньше остальных и дешевле","Закрытый фасад целиком, без открытой полки","Продавец пишет, что сбоку встают высокие сапоги"],cons:["Ширина бокового отсека не указана, нужно уточнить"]},
+  {id:"b90",name:"Одна 90 с дверцей для сапог",sub:"белая, фасад «ёлочка», золотое основание",shop:"Vente-unique",price:86.99,img:[C+"5311/5311395/large/0/71181503.webp",C+"5311/5311395/large/0/71181504.webp"],wall:[["90",90]],
+   url:"https://www.vente-unique.com/p/meuble-a-chaussures-avec-3-abattants-1-tiroir-et-1-porte-mdf-90-x-24-x-127-5-cm-blanc",
+   dl:"28 декабря – 4 января",ny:0,
+   facts:"90 × 24 × 127,5 см · 3 откидных ящика, ящик и высокий отсек за дверцей",pros:["Самая недорогая","Высокий отсек с дверцей, на фото в нём стоят сапоги","Остаётся 70 см"],cons:["Отсек узкий, на глаз около 22 см: сапоги 25 см могут не встать"]}
  ]},
- {id:"bed",short:"Кровать",title:"Кровать в спальню 180 × 200",lead:"Варианты, которые отметила Галина: готовая кровать SARANELI или основание FIRMEO с отдельным мягким изголовьем. Всё бежевое, с подъёмным механизмом и ящиком для хранения.",
+ {id:"bed",hidden:1,short:"Кровать",title:"Кровать в спальню 180 × 200",lead:"Варианты, которые отметила Галина: готовая кровать SARANELI или основание FIRMEO с отдельным мягким изголовьем. Всё бежевое, с подъёмным механизмом и ящиком для хранения.",
   opts:[
   {id:"saraneli",name:"SARANELI, готовая",sub:"стёганое изголовье, ткань беж",shop:"Vente-unique",price:349.99,url:VU+"saraneli-lit-coffre-180-x-200-cm-tissu-beige-saraneli",img:[C+"4521/4521230/large/0/65874971.webp"],
    dl:"18–24 декабря",ny:1,rec:"Понравилась Галине, дешевле и приедет до 24 декабря, а не в марте",
@@ -164,11 +165,11 @@ var STEPS=[
  ]},
  {id:"end",short:"Итог",title:"Ваш выбор"}
 ];
-var OPT={};STEPS.forEach(function(s){(s.opts||[]).forEach(function(o){o.s=s;OPT[o.id]=o})});
+STEPS=STEPS.filter(function(s){return !s.hidden});var OPT={};STEPS.forEach(function(s){(s.opts||[]).forEach(function(o){o.s=s;OPT[o.id]=o})});
 function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var S=ls("fin2.v1",{step:0,pick:{},qty:{},note:""});
-function save(){lsSet("fin2.v1",S)}
+var S=ls("fin3.v1",{step:0,pick:{},qty:{},note:""});
+function save(){lsSet("fin3.v1",S)}
 function eur(n){return n.toFixed(2).replace(".",",")+" €"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
@@ -188,7 +189,7 @@ function optCard(s,o){
    '<div class="body"><div class="nm">'+esc(o.name)+'</div><div class="facts">'+esc(o.sub)+' · '+esc(o.shop)+'</div>'+
    '<div class="price">'+eur(o.price)+(o.per?' <small>за '+(o.per>1?o.per+' стула':'1 стул')+'</small>':'')+'</div><div class="dlv">Доставка: <b>'+esc(o.dl)+'</b></div>'+(o.rec?'<div class="why">'+esc(o.rec)+'</div>':'')+'<div class="facts">'+esc(o.facts)+'</div>'+wall+
    '<ul class="pl">'+o.pros.map(function(p){return '<li class="p">'+esc(p)+'</li>'}).join("")+o.cons.map(function(p){return '<li class="c">'+esc(p)+'</li>'}).join("")+'</ul>'+
-   '<div class="acts"><button class="btn pick" data-pick="'+o.id+'" type="button">'+(sel?'✓ Выбрано':'Выбираю это')+'</button><a class="site" href="'+esc(o.url)+'" target="_blank" rel="noopener">Посмотреть на сайте</a></div></div></div>';
+   '<div class="acts"><button class="btn pick" data-pick="'+o.id+'" type="button">'+(sel?'✓ Выбрано':'Выбираю это')+'</button><a class="site" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+(o.url2?'Большая на сайте':'Посмотреть на сайте')+'</a>'+(o.url2?'<a class="site" href="'+esc(o.url2)+'" target="_blank" rel="noopener">Узкая на сайте</a>':'')+'</div></div></div>';
 }
 function stepView(s){
   var i=STEPS.indexOf(s),h='<p class="kick">Шаг '+(i+1)+' из '+STEPS.length+'</p><h1>'+esc(s.title)+'</h1><p class="lead">'+esc(s.lead)+'</p>';
@@ -204,7 +205,7 @@ function lines(){
   return out;
 }
 function text(){var L=lines(),t=L.reduce(function(a,l){return a+cost(l.s)},0);
-  return "Финальный выбор Галины\n\n"+L.map(function(l){return "• "+l.txt+(l.o?"\n  "+l.o.url:"")}).join("\n")+"\n\nИтого: "+eur(t)+(S.note?"\n\nКомментарий: "+S.note:"")}
+  return "Финальный выбор Галины\n\n"+L.map(function(l){return "• "+l.txt+(l.o?"\n  "+l.o.url+(l.o.url2?"\n  "+l.o.url2:""):"")}).join("\n")+"\n\nИтого: "+eur(t)+(S.note?"\n\nКомментарий: "+S.note:"")}
 function endView(){
   var L=lines(),t=L.reduce(function(a,l){return a+cost(l.s)},0);
   var h='<p class="kick">Шаг '+STEPS.length+' из '+STEPS.length+'</p><h1>Ваш выбор</h1><p class="lead">Проверьте список, при желании добавьте комментарий и отправьте Кате.</p><div class="sum">';
