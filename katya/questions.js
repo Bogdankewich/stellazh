@@ -11,6 +11,20 @@ function wp(id,path,ids,label,sub){var p=pd(path,ids);return opt(id,label,{img:p
 function arte(id,f){return "https://edge.arte-international.com/media/"+id+"/conversions/"+f+"_Packshot_Web_LR-medium-two-thirds.jpg"}
 
 var QUESTIONS=[
+ {id:"q13-shoe-boots",added:"2026-12-16",room:"Коридор",urgent:1,
+  title:"Обувницы: как уместить сапоги и две обувницы",
+  text:"15.12 вечером выяснилось, что s2 не подходит: отсек для сапог 24 см в глубину (внутри ≈22), а Галине нужно 25 см (размер 38–39). Одной обувницы ей мало, хочет две: одну с отсеком для сапог, вторую просто с откидными ящиками. В стену 1600 две по 110 см не входят. Она нашла другую модель 110 × 24 × 118,5 с отсеком 28,5 см в ширину: сапоги встанут боком, верхняя полка ей нравится. Ещё спрашивала, не поставить ли обувницы на стену справа от входа (там 1031 мм, нужно переносить розетки) и что тогда будет справа от ТВ (ты ответила: консоль поменьше). Tribesigns на 6 полок ей не понравился (дверцы, ножки), он 35 см в глубину, проход остаётся 95 см. Как решаем?",
+  pick:[
+   opt("boot110-narrow","Новая 110 с отсеком для сапог + узкая откидная ≤50 см на стене 1600",{img:"img/shoe-boot-110-1512.jpg",sub:"Вторую нужно найти, ширина ≤ 50 см"}),
+   opt("two-walls","Разнести: одна на стене 1600, вторая у входа (1031 мм)",{img:"img/hall-entry-1031.jpg",sub:"Перенос розеток"}),
+   opt("one","Только одна 110 с отсеком для сапог + пуф/вешалка"),
+   opt("other","Другое (в комментарии)")
+  ],
+  img:[{src:"img/hall-wall-1600.jpg",cap:"Стена под обувницы: максимум 1600 мм"},{src:"img/tribesigns-1512.jpg",cap:"Tribesigns, 6 полок: Галине не понравились дверцы и ножки"}],
+  links:[{t:"Обувница 110 × 24 × 118,5, 3 откидных + дверь (прислала Галина)",u:"https://www.vente-unique.com/p/meuble-a-chaussures-etroit-meuble-avec-3-abattants-et-1-porte-rangement-chaussures-en-bois-pour-entree-110x24x118-5-cm-blanc"},
+   {t:"Обувница 134 × 24 × 78 (предлагала ты)",u:"https://www.vente-unique.com/p/meuble-chaussures-134x24x78cm-3-compartiments-abattants-et-2-tiroirs-etagere-pour-l-entree-mdf-et-metal-blanc"},
+   {t:"Tribesigns, 6 полок",u:"https://www.vente-unique.com/p/tribesigns-armoire-a-chaussures-meuble-de-rangement-pour-chaussures-a-6-niveaux-avec-etageres-reglables-meuble-a-chaussures-en-bois-autoportante-pour-lentree-le-couloir-le-salon-blanc"}]},
+
  {id:"q01-hall-ceiling",added:"2026-12-15",room:"Коридор",urgent:1,
   title:"Потолок в коридоре: бордо или белый?",
   text:"Стены коридора делаем бордо, на торце обои как в гостиной (Montagna), это решено 14.12. Остаётся потолок: Галина хочет бордовый, ты предлагала оставить белый. Нужно финальное решение, чтобы Иван считал краску.",
@@ -109,7 +123,7 @@ var QUESTIONS=[
   ],
   links:[{t:"Arte Montagna 63520A",u:"https://www.arte-international.com/es/colecciones/textura-ignis/montagna-1/63520A"},{t:"Страница обоев: гостиная",u:"https://bogdankewich.github.io/stellazh/oboi/#living"}]},
 
- {id:"q10-hall-rest",added:"2026-12-15",room:"Коридор",
+ {id:"q10-hall-rest",added:"2026-12-15",room:"Коридор",closed:"Неактуально: 15.12 вечером Галина отказалась от одной s2 (не входят сапоги) и хочет две обувницы. Новый вопрос: «Обувницы: как уместить сапоги и две обувницы».",
   title:"Коридор: что рядом с обувницей и нужен ли шкаф на «основе»",
   text:"Галина выбрала одну обувницу s2 (110 × 24 × 120, белая, рифлёный фасад, золотые ножки), стена 160 см, остаётся около 50 см. 14.12 она ещё прислала белую обувницу с ящиками как «основу, сделать мне шкаф для обуви». И ты спрашивала, ставим ли туда пуф и вешалку. Что делаем?",
   img:[{src:"https://cdn1.vente-unique.com/thumbnails/product/5208/5208694/large/0/68579338.webp",cap:"Выбранная обувница s2, 110 см",u:"https://www.vente-unique.com/p/meuble-a-chaussures-110-x-24-x-120-cm-blanc-avec-facade-striee-et-pieds-dores-1-tiroir-2-abattants-et-1-porte-laterale"},{src:"img/shoe-base-1412.jpg",cap:"«Основа для шкафа», скрин Галины 14.12"}],
