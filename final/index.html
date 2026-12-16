@@ -135,11 +135,11 @@ var STEPS=[
   opts:[
   {id:"b110e80",name:"Две: 110 у стены + 80 у входа",sub:"белые, рифлёный фасад, золотые ножки",shop:"Vente-unique",price:246.30,img:[C+"5250/5250944/large/0/69976368.webp",C+"5242/5242772/large/0/69102501.webp"],wall:[["110",110]],
    url:"https://www.vente-unique.com/p/armoire-a-chaussures-110-24-118-5-cm-armoire-de-rangement-pour-chaussures-etagere-a-chaussures-avec-3-compartiments-rabattables-et-armoire-laterale",url2:"https://www.vente-unique.com/p/meuble-a-chaussures-avec-2-tiroirs-et-2-compartiments-abattants-blanc-a-stries-verticales",l1:"Обувница 110 на сайте",l2:"Обувница 80 на сайте",
-   dl:"22–29 декабря",ny:0,rec:"Место для сапог плюс вторая обувница в том же стиле, и обе успевают до конца декабря",
+   dl:"22–29 декабря",ny:1,tags:["Нужно перенести розетки"],plan:"img/shoe-plan.jpg",planCap:"Как встанут: 80 у входа (стена 1031 мм), 110 у стены 160 см",rec:"Место для сапог плюс вторая обувница в том же стиле, обе привезут до 29 декабря",
    facts:"110 × 24 × 118,5 см (151,30 €) на стене 160 см + 80 × 24 × 118,5 см (95 €) на стене у входа",pros:["Отсек для сапог 28,5 см в ширину","Вторая: 2 ящика сверху и 2 откидных отделения","Один стиль: рифлёный фасад, золотые ножки, одинаковая высота"],cons:["У входа придётся переносить розетки","Два продавца, две доставки"]},
   {id:"b110",name:"Одна 110 с отсеком для сапог",sub:"белая, рифлёный фасад, золотые ножки",shop:"Vente-unique",price:151.30,img:[C+"5250/5250944/large/0/69976368.webp",C+"5250/5250944/large/0/69976370.webp"],wall:[["110",110]],
    url:"https://www.vente-unique.com/p/armoire-a-chaussures-110-24-118-5-cm-armoire-de-rangement-pour-chaussures-etagere-a-chaussures-avec-3-compartiments-rabattables-et-armoire-laterale",
-   dl:"22–28 декабря",ny:0,
+   dl:"22–28 декабря",ny:1,
    facts:"110 × 24 × 118,5 см · откидная крышка сверху, 2 откидных отделения, высокий отсек за дверцей",pros:["Отсек для сапог 28,5 см в ширину","Розетки переносить не нужно","Остаётся 50 см под банкетку"],cons:["Одной может не хватить на всю обувь"]}
  ]},
  {id:"bed",hidden:1,short:"Кровать",title:"Кровать в спальню 180 × 200",lead:"Варианты, которые отметила Галина: готовая кровать SARANELI или основание FIRMEO с отдельным мягким изголовьем. Всё бежевое, с подъёмным механизмом и ящиком для хранения.",
@@ -176,9 +176,9 @@ function optCard(s,o){
   var sel=S.pick[s.id]===o.id;
   var pics='<div class="pics'+(o.img.length>1?'':' one')+'">'+o.img.map(function(u){return '<img src="'+esc(u)+'" alt="" data-zoom>'}).join("")+'</div>';
   var wall=o.wall?'<div class="wall"><div class="bar">'+o.wall.map(function(w){return '<b style="width:'+(w[1]/160*100)+'%">'+w[0]+' см</b>'}).join("")+'</div><div class="lg"><span>стена 160 см</span><span>'+(160-o.wall.reduce(function(a,w){return a+w[1]},0))+' см свободно</span></div></div>':'';
-  return '<div class="opt'+(sel?' sel':'')+'">'+pics+'<div class="tags">'+(o.rec?'<span class="tag rec">★ Рекомендую</span>':'')+'<span class="tag'+(o.ny?'':' warn')+'">'+(o.ny?'Успеет к Новому году':'Не успеет к Новому году')+'</span></div>'+
+  return '<div class="opt'+(sel?' sel':'')+'">'+pics+'<div class="tags">'+(o.rec?'<span class="tag rec">★ Рекомендую</span>':'')+'<span class="tag'+(o.ny?'':' warn')+'">'+(o.ny?'Успеет к Новому году':'Не успеет к Новому году')+'</span>'+(o.tags||[]).map(function(t){return '<span class="tag warn">'+esc(t)+'</span>'}).join("")+'</div>'+
    '<div class="body"><div class="nm">'+esc(o.name)+'</div><div class="facts">'+esc(o.sub)+' · '+esc(o.shop)+'</div>'+
-   '<div class="price">'+eur(o.price)+(o.per?' <small>за '+(o.per>1?o.per+' стула':'1 стул')+'</small>':'')+'</div><div class="dlv">Доставка: <b>'+esc(o.dl)+'</b></div>'+(o.rec?'<div class="why">'+esc(o.rec)+'</div>':'')+'<div class="facts">'+esc(o.facts)+'</div>'+wall+
+   '<div class="price">'+eur(o.price)+(o.per?' <small>за '+(o.per>1?o.per+' стула':'1 стул')+'</small>':'')+'</div><div class="dlv">Доставка: <b>'+esc(o.dl)+'</b></div>'+(o.rec?'<div class="why">'+esc(o.rec)+'</div>':'')+'<div class="facts">'+esc(o.facts)+'</div>'+wall+(o.plan?'<figure style="margin:12px 0 0"><img src="'+esc(o.plan)+'" alt="" data-zoom style="width:100%;border-radius:10px;cursor:zoom-in"><figcaption class="facts" style="margin-top:4px">'+esc(o.planCap||"")+'</figcaption></figure>':'')+
    '<ul class="pl">'+o.pros.map(function(p){return '<li class="p">'+esc(p)+'</li>'}).join("")+o.cons.map(function(p){return '<li class="c">'+esc(p)+'</li>'}).join("")+'</ul>'+
    '<div class="acts"><button class="btn pick" data-pick="'+o.id+'" type="button">'+(sel?'✓ Выбрано':'Выбираю это')+'</button><a class="site" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.l1||'Посмотреть на сайте')+'</a>'+(o.url2?'<a class="site" href="'+esc(o.url2)+'" target="_blank" rel="noopener">'+esc(o.l2||'Вторая на сайте')+'</a>':'')+'</div></div></div>';
 }
